@@ -12,18 +12,10 @@
 const route = useRoute()
 const slug = computed<string>(() => String(route.params.slug ?? ''))
 
-if (!isKirbyPageId(slug.value)) {
-  showError({ statusCode: 404, statusMessage: 'Page introuvable' })
-}
-
 const { data: page, error } = await useKirbyPage(slug)
 
-if (error.value) {
-  showError({ statusCode: error.value.status ?? error.value.status ?? 500, statusMessage: error.value.statusText })
-}
-
-if (!page.value) {
-  showError({ statusCode: 404, statusMessage: 'Page introuvable' })
+if (error.value || !page.value) {
+  await navigateTo('/erreur', { replace: true })
 }
 
 useSeoMeta({

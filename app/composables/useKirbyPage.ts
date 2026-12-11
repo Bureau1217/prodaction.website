@@ -60,12 +60,22 @@ export function isKirbyPageId(value: string): boolean {
   return /^[a-z0-9][a-z0-9_-]*$/i.test(value)
 }
 
-/** Requête KQL d'une page par son id (slug). */
+/** Requête KQL d'une page par son id (slug) ; refuse un id invalide. */
 export function kirbyPageQuery(id: string): KqlQueryRequest {
+  if (!isKirbyPageId(id)) throw new Error(`Id de page Kirby invalide : "${id}"`)
   return { query: `page("${id}")`, select: PAGE_SELECT }
 }
 
-/** Page Kirby et ses blocks ; `data` vaut `null` si la page n'existe pas. */
+/**
+ * Page Kirby et ses blocks ; `data` vaut `null` si la page n'existe pas
+ * ou si l'id est invalide (aucune requête n'est alors envoyée).
+ */
 export function useKirbyPage(id: MaybeRefOrGetter<string>) {
-  return useKql<KirbyPage | null>(() => kirbyPageQuery(toValue(id)))
+  return useAsyncData<KirbyPage | null>(
+    () => `kirby-page:${toValue(id)}`,
+    () => {
+      const pageId = toValue(id)
+      return isKirbyPageId(pageId) ? $kql<KirbyPage | null>(kirbyPageQuery(pageId)) : Promise.resolve(null)
+    },
+  )
 }
