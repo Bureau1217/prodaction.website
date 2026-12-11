@@ -17,16 +17,13 @@ export default defineHandler(async (event): Promise<unknown> => {
   const { kirby } = useRuntimeConfig()
 
   const headers = new Headers({ 'Content-Type': 'application/json' })
-  if (kirby.token) {
-    headers.set('Authorization', `Bearer ${kirby.token}`)
-  } else if (kirby.user && kirby.password) {
-    headers.set('Authorization', `Basic ${btoa(`${kirby.user}:${kirby.password}`)}`)
-  }
+  if (kirby.token) headers.set('Authorization', `Bearer ${kirby.token}`)
 
   const language = event.req.headers.get('x-language')
   if (language) headers.set('X-Language', language)
 
-  const response = await fetch(new URL('api/query', kirby.url.replace(/\/?$/, '/')), {
+  // Endpoint du plugin `kql-bearer` côté CMS (site/plugins/kql-bearer)
+  const response = await fetch(new URL('api/kql', kirby.url.replace(/\/?$/, '/')), {
     method: 'POST',
     headers,
     body: JSON.stringify(body),
