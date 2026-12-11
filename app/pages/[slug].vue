@@ -12,10 +12,21 @@
 const route = useRoute()
 const slug = computed<string>(() => String(route.params.slug ?? ''))
 
+/** Slug de la page d'erreur Kirby, cible des redirections. */
+const ERROR_SLUG = 'erreur'
+
 const { data: page, error } = await useKirbyPage(slug)
 
 if (error.value || !page.value) {
-  await navigateTo('/erreur', { replace: true })
+  if (slug.value === ERROR_SLUG) {
+    throw createError({
+      status: error.value?.status ?? 404,
+      statusText: `Page d'erreur "/${ERROR_SLUG}" introuvable dans Kirby`,
+      fatal: true,
+    })
+  }
+
+  await navigateTo(`/${ERROR_SLUG}`, { replace: true })
 }
 
 useSeoMeta({
