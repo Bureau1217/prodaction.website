@@ -16,6 +16,7 @@
     "vue-router": "^5.3.1"
   },
   "devDependencies": {
+    "sass": "^2.2.0",
     "typescript": "^7.0.2"
   }
 }

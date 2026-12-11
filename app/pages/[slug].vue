@@ -1,5 +1,6 @@
 <template>
   <div class="v-index">
+    <Blocks/>
   </div>
 </template>
 

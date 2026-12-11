@@ -65,17 +65,23 @@ Remplace cet exemple par la dernière version LTS exacte au moment de la créati
 
 Utiliser SCSS pour les styles du projet, pas du CSS brut.
 
+Pour éviter les collisions, les noms de class globales 'g-{class_name}', et les class des composants doivent être préfixés par 'v-{component_name}'.
+
 Les composants Nuxt doivent utiliser `<style lang="scss">` ou `<style lang="scss" scoped">` quand ils embarquent leurs styles.
 
 Centraliser le plus possible les variables globales partagées entre les composants : couleur principale, couleur secondaire, couleur tertiaire, espacements, tailles de texte, rayons, ombres, transitions, etc.
 
 Exemple d'organisation :
 
-- `assets/scss/_variables.scss` pour les variables globales.
+- `assets/scss/_main.scss` pour les imports globaux du projet.
 - `assets/scss/_mixins.scss` pour les mixins réutilisables.
-- `assets/scss/main.scss` pour les imports globaux du projet.
+- `assets/scss/_variables.scss` pour les variables globales.
+- `assets/scss/grid.scss` pour le style de la grille global.
+- `assets/scss/typography.scss` pour la typographie globale.
 
 Éviter les valeurs hardcodées dans les composants quand une variable globale existe déjà.
+
+Éviter le mixins inutiles. Préférer les variables globales plutôt que des mixins pour les styles réutilisables.
 
 ## Responsive
 

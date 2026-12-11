@@ -1,0 +1,86 @@
+@use 'variables' as *;
+
+// Typographie globale.
+// - `.g-h1` … `.g-h6` : titres utilisables sur n'importe quel élément.
+// - `.g-link` : lien texte.
+// - `.g-text` : conteneur de texte riche (ex. HTML du champ `writer` Kirby),
+//   applique la même typographie aux éléments enfants sans classe.
+
+.g-h1,
+.g-h2,
+.g-h3,
+.g-h4,
+.g-h5,
+.g-h6,
+.g-text :is(h1, h2, h3, h4, h5, h6) {
+  font-weight: 700;
+  line-height: $line-height-tight;
+}
+
+.g-h1,
+.g-text h1 {
+  font-size: $font-size-xxl;
+}
+
+.g-h2,
+.g-text h2 {
+  font-size: $font-size-xl;
+}
+
+.g-h3,
+.g-text h3 {
+  font-size: $font-size-lg;
+}
+
+.g-h4,
+.g-h5,
+.g-h6,
+.g-text :is(h4, h5, h6) {
+  font-size: $font-size-base;
+}
+
+.g-link,
+.g-text a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  transition: color $transition-base;
+
+  &:hover {
+    color: $color-tertiary;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-tertiary;
+    outline-offset: 2px;
+  }
+}
+
+.g-text {
+  :is(h1, h2, h3, h4, h5, h6) {
+    margin-block: $space-lg $space-sm;
+  }
+
+  p,
+  ul,
+  ol {
+    margin-block: 0 $space-md;
+  }
+
+  ul,
+  ol {
+    padding-inline-start: $space-lg;
+  }
+
+  li + li {
+    margin-block-start: $space-xs;
+  }
+
+  > :first-child {
+    margin-block-start: 0;
+  }
+
+  > :last-child {
+    margin-block-end: 0;
+  }
+}

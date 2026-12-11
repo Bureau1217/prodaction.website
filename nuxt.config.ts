@@ -3,6 +3,8 @@ export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
 
+  css: ['~/assets/scss/_main.scss'],
+
   runtimeConfig: {
     // Server-only : surchargé par les variables d'environnement NUXT_KIRBY_*
     kirby: {

@@ -1,0 +1,36 @@
+@use 'variables' as *;
+
+// Boutons globaux, sur un <button> ou un lien.
+// Variante : `.g-button--secondary`.
+
+.g-button {
+  --g-button-color: #{$color-primary};
+  --g-button-text: #{$color-background};
+
+  display: inline-flex;
+  align-items: center;
+  gap: $space-sm;
+  padding: $space-sm $space-md;
+  border: 1px solid var(--g-button-color);
+  border-radius: $radius-sm;
+  background: var(--g-button-color);
+  color: var(--g-button-text);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color $transition-base, color $transition-base;
+
+  &:hover {
+    background: transparent;
+    color: var(--g-button-color);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-tertiary;
+    outline-offset: 2px;
+  }
+}
+
+.g-button--secondary {
+  --g-button-color: #{$color-tertiary};
+}
