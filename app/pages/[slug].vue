@@ -32,6 +32,7 @@ if (error.value || !page.value) {
 useSeoMeta({
     title: () => page.value?.title,
     ogTitle: () => page.value?.title,
+    robots: 'index, follow',
 })
 </script>
 
