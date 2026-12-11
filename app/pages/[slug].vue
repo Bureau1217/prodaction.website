@@ -19,7 +19,7 @@ if (!isKirbyPageId(slug.value)) {
 const { data: page, error } = await useKirbyPage(slug)
 
 if (error.value) {
-  showError({ statusCode: error.value.statusCode ?? error.value.status ?? 500, statusMessage: error.value.statusMessage ?? error.value.statusText })
+  showError({ statusCode: error.value.status ?? error.value.status ?? 500, statusMessage: error.value.statusText })
 }
 
 if (!page.value) {
@@ -27,8 +27,8 @@ if (!page.value) {
 }
 
 useSeoMeta({
-    title: () => page.title,
-    ogTitle: () => page.title,
+    title: () => page.value?.title,
+    ogTitle: () => page.value?.title,
 })
 </script>
 
