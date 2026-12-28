@@ -1,0 +1,73 @@
+// GÉNÉRÉ depuis tokens/*.tokens.json — ne pas modifier. Commande : pnpm run build (dans layers/design-system).
+
+.g-ds-title-page {
+  font: 500 2.5rem / 1 'Euclid Flex Ecal', 'Work Sans', system-ui, sans-serif;
+  letter-spacing: -0.02em;
+  text-transform: none;
+}
+
+.g-ds-title-panel {
+  font: 400 clamp(1.875rem, 6cqi, 2.5rem) / 1.05 'Work Sans', system-ui, sans-serif;
+  letter-spacing: normal;
+  text-transform: uppercase;
+}
+
+.g-ds-title-item {
+  font: 400 1.875rem / 1.1 'Work Sans', system-ui, sans-serif;
+  letter-spacing: normal;
+  text-transform: uppercase;
+}
+
+.g-ds-title-detail {
+  font: 400 1.25rem / 1.15 'Work Sans', system-ui, sans-serif;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.g-ds-row {
+  font: 400 1.375rem / 1.15 'Work Sans', system-ui, sans-serif;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.g-ds-lead {
+  font: 300 clamp(1.125rem, 4.6cqi, 1.4375rem) / 1.45 'Work Sans', system-ui, sans-serif;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.g-ds-body {
+  font: 300 1.125rem / 1.5 'Work Sans', system-ui, sans-serif;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.g-ds-button {
+  font: 500 0.8125rem / 1.2 'Work Sans', system-ui, sans-serif;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.g-ds-button-plain {
+  font: 400 1rem / 1.2 'Work Sans', system-ui, sans-serif;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.g-ds-label {
+  font: 500 0.75rem / 1.2 'Work Sans', system-ui, sans-serif;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.g-ds-meta {
+  font: 500 0.6875rem / 1.2 'Work Sans', system-ui, sans-serif;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.g-ds-data {
+  font: 500 0.75rem / 1.2 'Work Sans', system-ui, sans-serif;
+  letter-spacing: normal;
+  text-transform: none;
+}

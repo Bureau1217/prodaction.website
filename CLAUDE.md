@@ -112,3 +112,10 @@ Cette logique est que lors de la demande de faire un build de l'application Nuxt
 - Lance-les checks disponibles du projet avant de conclure : typecheck, lint, tests et audit de sécurité si les scripts existent.
 - Corrige les erreurs de types avant de proposer le code comme terminé.
 - Ne laisse pas de duplications évidentes ou de fichiers JavaScript applicatifs dans le projet.
+
+## Interface
+
+Toute interface se construit avec les composants `Ds*` et les tokens `--ds-*` du design system.
+Les blocks Kirby (`app/components/blocks/`) sont des adaptateurs : ils convertissent `content` en props `Ds*`, sans style propre ou presque.
+
+@layers/design-system/AGENTS.md

@@ -1,13 +1,11 @@
 <template>
   <BlocksBase
-    class="v-block-text"
     type="text"
     :title="content.title"
   >
-    <div
+    <DsRichText
       v-if="hasText(content.text)"
-      class="v-block-text__text g-text"
-      v-html="content.text"
+      :html="content.text"
     />
   </BlocksBase>
 </template>
@@ -19,9 +17,3 @@ defineProps<{
   content: KirbyBlockTextContent
 }>()
 </script>
-
-<style lang="scss" scoped>
-.v-block-text__text {
-  max-width: 65ch;
-}
-</style>

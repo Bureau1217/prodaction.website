@@ -1,0 +1,18 @@
+{
+  "$description": "Styles de texte complets. On applique un style, on ne compose jamais une taille et une graisse à la main.",
+  "typography": {
+    "$type": "typography",
+    "title-page": { "$value": { "family": "display", "weight": "medium", "size": 40, "line": 1, "tracking": -0.02 }, "$description": "Titre de page (h1)", "$extensions": { "figma": "Titre/H1 — page" } },
+    "title-panel": { "$value": { "family": "text", "weight": "regular", "size": 40, "min": 30, "fluid": "6cqi", "line": 1.05, "tracking": 0, "case": "uppercase" }, "$description": "Titre d’un panneau sans photo", "$extensions": { "figma": "Titre/H2 — panneau" } },
+    "title-item": { "$value": { "family": "text", "weight": "regular", "size": 30, "line": 1.1, "tracking": 0, "case": "uppercase" }, "$description": "Nom : personne, compagnie, entrée de menu", "$extensions": { "figma": "Titre/H3 — nom" } },
+    "title-detail": { "$value": { "family": "text", "weight": "regular", "size": 20, "line": 1.15, "tracking": 0 }, "$description": "Coordonnée : adresse, horaires", "$extensions": { "figma": "Titre/H4 — coordonnée" } },
+    "row": { "$value": { "family": "text", "weight": "regular", "size": 22, "line": 1.15, "tracking": 0.01, "case": "uppercase" }, "$description": "Nom dans une ligne d’index", "$extensions": { "figma": "Liste/Ligne" } },
+    "lead": { "$value": { "family": "text", "weight": "light", "size": 23, "min": 18, "fluid": "4.6cqi", "line": 1.45, "tracking": 0 }, "$description": "Chapeau de page", "$extensions": { "figma": "Texte/M", "note": "Renommé : « M » (23 px) est plus grand que « L » (18) et « XL » (20)." } },
+    "body": { "$value": { "family": "text", "weight": "light", "size": 18, "line": 1.5, "tracking": 0 }, "$description": "Texte courant et valeur d’un champ", "$extensions": { "figma": "Texte/L" } },
+    "button": { "$value": { "family": "text", "weight": "medium", "size": 13, "line": 1.2, "tracking": 0.04, "case": "uppercase" }, "$description": "Bouton principal, bande", "$extensions": { "figma": "UI/Bouton" } },
+    "button-plain": { "$value": { "family": "text", "weight": "regular", "size": 16, "line": 1.2, "tracking": 0 }, "$description": "Bouton neutre d’un bandeau, sans capitales", "$extensions": { "figma": "Texte/Accent" } },
+    "label": { "$value": { "family": "text", "weight": "medium", "size": 12, "line": 1.2, "tracking": 0.04, "case": "uppercase" }, "$description": "Pastille, libellé, option", "$extensions": { "figma": "UI/Label" } },
+    "meta": { "$value": { "family": "text", "weight": "medium", "size": 11, "line": 1.2, "tracking": 0.04, "case": "uppercase" }, "$description": "Discipline, tarif, légende de photo", "$extensions": { "figma": "UI/Méta" } },
+    "data": { "$value": { "family": "text", "weight": "medium", "size": 12, "line": 1.2, "tracking": 0 }, "$description": "E-mail, étiquette du curseur : jamais en capitales", "$extensions": { "figma": "UI/Donnée" } }
+  }
+}

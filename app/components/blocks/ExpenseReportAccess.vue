@@ -1,27 +1,26 @@
 <template>
-  <BlocksBase
-    class="v-block-expense-report-access"
-    type="expense-report-access"
-    :title="content.title"
-  >
-    <div class="v-block-expense-report-access__actions">
-      <NuxtLink
-        v-if="hasText(content.platform_link)"
-        class="g-button"
-        :to="content.platform_link"
-        external
-        target="_blank"
-      >{{ labels.platform }}</NuxtLink>
+  <section class="v-block-expense-report-access">
+    <DsCallout :title="hasText(content.title) ? content.title : labels.title">
+      <div class="v-block-expense-report-access__actions">
+        <DsButton
+          v-if="hasText(content.platform_link)"
+          :to="content.platform_link"
+          target="_blank"
+          size="m"
+          icon="arrow-right"
+        >{{ labels.platform }}</DsButton>
 
-      <NuxtLink
-        v-if="hasText(content.access_request_link)"
-        class="g-button g-button--secondary"
-        :to="content.access_request_link"
-        external
-        target="_blank"
-      >{{ labels.accessRequest }}</NuxtLink>
-    </div>
-  </BlocksBase>
+        <DsButton
+          v-if="hasText(content.access_request_link)"
+          :to="content.access_request_link"
+          target="_blank"
+          variant="outline"
+          size="m"
+          icon="arrow-right"
+        >{{ labels.accessRequest }}</DsButton>
+      </div>
+    </DsCallout>
+  </section>
 </template>
 
 <script lang="ts" setup>
@@ -29,10 +28,11 @@ import type { KirbyBlockExpenseReportAccessContent } from '#shared/types/kirby-b
 
 withDefaults(defineProps<{
   content: KirbyBlockExpenseReportAccessContent
-  /** Libellés des boutons, à surcharger selon le projet ou la langue. */
-  labels?: { platform: string; accessRequest: string }
+  /** Libellés, à surcharger selon le projet ou la langue. `title` sert si le champ Titre est vide. */
+  labels?: { title: string, platform: string, accessRequest: string }
 }>(), {
   labels: () => ({
+    title: 'Vous êtes accompagné·e ?',
     platform: 'Accéder à la plateforme',
     accessRequest: 'Demander un accès',
   }),
@@ -40,11 +40,6 @@ withDefaults(defineProps<{
 </script>
 
 <style lang="scss" scoped>
-@use '~/assets/scss/_variables.scss' as *;
-
-.v-block-expense-report-access__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: $space-sm;
-}
+.v-block-expense-report-access { padding: var(--ds-space-gutter-page); background: var(--ds-color-surface-panel); }
+.v-block-expense-report-access__actions { display: flex; flex-wrap: wrap; gap: var(--ds-space-inline-s); }
 </style>

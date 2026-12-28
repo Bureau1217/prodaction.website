@@ -1,33 +1,28 @@
 <template>
   <BlocksBase
-    class="v-block-list-of-entities"
+    v-if="items.length"
     type="list-of-entities"
     :title="content.title"
+    flush
   >
-    <ul class="v-block-list-of-entities__list">
-      <li
-        v-for="(entity, index) in content.entities"
-        :key="index"
-        class="v-block-list-of-entities__item"
-      >
-        <NuxtLink
-          v-if="entityHref(entity)"
-          class="v-block-list-of-entities__link g-link"
-          :to="entityHref(entity)"
-          :external="!entity.internal_link"
-        >{{ entityName(entity) }}</NuxtLink>
-        <span v-else>{{ entityName(entity) }}</span>
-      </li>
-    </ul>
+    <DsIndexList
+      :items="items"
+      readonly
+    />
   </BlocksBase>
 </template>
 
 <script lang="ts" setup>
 import type { KirbyBlockListOfEntitiesContent, KirbyEntity } from '#shared/types/kirby-blocks'
 
-defineProps<{
+const props = defineProps<{
   content: KirbyBlockListOfEntitiesContent
 }>()
+
+/** Les entrées sans nom (ligne laissée vide dans le Panel) sont ignorées. */
+const items = computed(() => props.content.entities
+  .map((entity, index) => ({ id: String(index), title: entityName(entity), to: entityHref(entity) }))
+  .filter(item => hasText(item.title)))
 
 function entityName(entity: KirbyEntity): string {
   return [entity.firstname, entity.lastname].filter(hasText).join(' ')
@@ -40,28 +35,3 @@ function entityHref(entity: KirbyEntity): string | undefined {
   return undefined
 }
 </script>
-
-<style lang="scss" scoped>
-@use '~/assets/scss/_variables.scss' as *;
-
-.v-block-list-of-entities__list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: $space-sm $space-lg;
-}
-
-@container block (min-width: 40rem) {
-  .v-block-list-of-entities__list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@container block (min-width: 60rem) {
-  .v-block-list-of-entities__list {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-</style>

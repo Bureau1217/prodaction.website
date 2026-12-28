@@ -1,0 +1,8 @@
+{
+  "$description": "Seuils de CONTENEUR (jamais de fenêtre). Exportés en variables SCSS : une variable CSS est invalide dans une condition @container.",
+  "breakpoint": {
+    "$type": "dimension",
+    "row": { "$value": "544px", "$description": "Conteneur ds-list, ds-form : passage de l’empilé aux colonnes" },
+    "shell": { "$value": "960px", "$description": "Conteneur ds-shell : écran partagé, bande verticale, navigation dépliée" }
+  }
+}

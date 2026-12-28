@@ -1,0 +1,29 @@
+// Work Sans : police variable, licence OFL (WorkSans-OFL.txt).
+@font-face {
+  font-family: 'Work Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('../fonts/work-sans-latin-ext-wght-normal.woff2') format('woff2');
+  unicode-range: U+100-130, U+132-151, U+154-24F, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113;
+}
+
+@font-face {
+  font-family: 'Work Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('../fonts/work-sans-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212;
+}
+
+// Euclid Flex Ecal : police sous licence, absente du dépôt. Utilisée si elle est
+// installée sur le poste, sinon repli sur Work Sans. Pour la mise en ligne : obtenir la
+// licence web, déposer le .woff2 dans ../fonts et l'ajouter en tête de `src`.
+@font-face {
+  font-family: 'Euclid Flex Ecal';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: local('Euclid Flex Ecal Medium'), local('EuclidFlexEcal-Medium');
+}

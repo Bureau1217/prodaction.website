@@ -1,0 +1,1278 @@
+{
+  "$comment": "GÉNÉRÉ — pnpm run build",
+  "figmaFile": "NxvKvdwgTWu8ZDpz5hgvnh",
+  "components": [
+    {
+      "name": "DsButton",
+      "tier": "primitive",
+      "summary": "Bouton ou lien d’action.",
+      "use": [
+        "Déclencher une action ou mener à l’étape suivante.",
+        "Une seule action primary par écran."
+      ],
+      "avoid": [
+        "Navigation principale : utiliser DsPill dans DsNav.",
+        "Icône seule : utiliser DsIconButton."
+      ],
+      "figma": [
+        "1033:1928",
+        "1033:2459",
+        "1033:2537",
+        "1033:2389"
+      ],
+      "path": "app/components/primitives/DsButton/DsButton.vue",
+      "props": [
+        {
+          "name": "variant",
+          "type": "'primary' | 'accent' | 'outline' | 'neutral'",
+          "required": false,
+          "default": "'primary'",
+          "description": "primary : action de la page. accent : action dans un panneau. outline : secondaire. neutral : sur un bandeau."
+        },
+        {
+          "name": "size",
+          "type": "'m' | 'l' | 'xl'",
+          "required": false,
+          "default": "'l'"
+        },
+        {
+          "name": "width",
+          "type": "'hug' | 'wide' | 'fill'",
+          "required": false,
+          "default": "'hug'",
+          "description": "hug : largeur du texte. wide : 280 px. fill : toute la largeur."
+        },
+        {
+          "name": "icon",
+          "type": "DsIconName",
+          "required": false,
+          "description": "Icône à droite du texte."
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "required": false,
+          "description": "Destination : rend un lien au lieu d'un bouton."
+        },
+        {
+          "name": "type",
+          "type": "'button' | 'submit'",
+          "required": false,
+          "default": "'button'"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false
+        }
+      ],
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "emits": [],
+      "dependsOn": [
+        "DsIcon"
+      ]
+    },
+    {
+      "name": "DsCheckbox",
+      "tier": "primitive",
+      "summary": "Case à cocher sur une ligne.",
+      "use": [
+        "Consentement, option unique."
+      ],
+      "avoid": [
+        "Choix parmi plusieurs : utiliser DsSelect."
+      ],
+      "figma": [
+        "1033:2456"
+      ],
+      "path": "app/components/primitives/DsCheckbox/DsCheckbox.vue",
+      "props": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "required": false
+        }
+      ],
+      "models": [
+        "v-model : boolean"
+      ],
+      "slots": [
+        "default"
+      ],
+      "emits": [],
+      "dependsOn": []
+    },
+    {
+      "name": "DsField",
+      "tier": "primitive",
+      "summary": "Habillage d’un champ : libellé, contrôle, erreur. Empilé puis en deux colonnes.",
+      "use": [
+        "Construire un nouveau type de champ."
+      ],
+      "avoid": [
+        "Champ texte : DsTextField. Liste : DsSelect. Fichier : DsFileField."
+      ],
+      "figma": [
+        "1033:2412"
+      ],
+      "path": "app/components/primitives/DsField/DsField.vue",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "controlId",
+          "type": "string",
+          "required": false,
+          "description": "`id` du champ natif, relié au libellé."
+        },
+        {
+          "name": "labelId",
+          "type": "string",
+          "required": false,
+          "description": "`id` du libellé, pour `aria-labelledby` quand le contrôle n'est pas natif."
+        },
+        {
+          "name": "errorId",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "active",
+          "type": "boolean",
+          "required": false,
+          "description": "Champ ouvert ou en cours de saisie."
+        }
+      ],
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "emits": [],
+      "dependsOn": []
+    },
+    {
+      "name": "DsFileField",
+      "tier": "primitive",
+      "summary": "Ajout d’une pièce jointe.",
+      "use": [
+        "Un seul fichier par champ."
+      ],
+      "avoid": [
+        "Plusieurs fichiers : non prévu par la maquette."
+      ],
+      "figma": [
+        "1033:2452"
+      ],
+      "path": "app/components/primitives/DsFileField/DsFileField.vue",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false,
+          "default": "'Ajouter un fichier'"
+        },
+        {
+          "name": "accept",
+          "type": "string",
+          "required": false,
+          "description": "Types acceptés, ex. `.pdf`. Le poids est à vérifier côté serveur."
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "models": [
+        "v-model : File | null"
+      ],
+      "slots": [],
+      "emits": [],
+      "dependsOn": [
+        "DsField"
+      ]
+    },
+    {
+      "name": "DsIcon",
+      "tier": "primitive",
+      "summary": "Icône décorative, couleur héritée.",
+      "use": [
+        "Accompagner un texte ou un bouton déjà étiqueté."
+      ],
+      "avoid": [
+        "Icône cliquable : utiliser DsIconButton.",
+        "SVG en ligne dans un composant : ajouter le tracé dans app/design-system/icons.ts."
+      ],
+      "figma": [
+        "1033:1782",
+        "1033:1804",
+        "1033:1805"
+      ],
+      "path": "app/components/primitives/DsIcon/DsIcon.vue",
+      "props": [
+        {
+          "name": "name",
+          "type": "DsIconName",
+          "required": true
+        },
+        {
+          "name": "size",
+          "type": "'s' | 'm' | 'l'",
+          "required": false,
+          "default": "'s'",
+          "description": "s 10 px, m 16 px, l 32 px."
+        }
+      ],
+      "models": [],
+      "slots": [],
+      "emits": [],
+      "dependsOn": []
+    },
+    {
+      "name": "DsIconButton",
+      "tier": "primitive",
+      "summary": "Bouton ou lien réduit à une icône.",
+      "use": [
+        "Réseaux sociaux (solid).",
+        "Précédent et suivant sur une photo (bare)."
+      ],
+      "avoid": [
+        "Quand un texte tient dans la place disponible : utiliser DsButton."
+      ],
+      "figma": [
+        "1033:1783",
+        "1033:1804"
+      ],
+      "path": "app/components/primitives/DsIconButton/DsIconButton.vue",
+      "props": [
+        {
+          "name": "icon",
+          "type": "DsIconName",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Nom accessible, obligatoire."
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "variant",
+          "type": "'solid' | 'bare'",
+          "required": false,
+          "default": "'solid'",
+          "description": "solid : rond blanc. bare : icône nue de 32 px, posée sur une photo."
+        }
+      ],
+      "models": [],
+      "slots": [],
+      "emits": [],
+      "dependsOn": [
+        "DsIcon"
+      ]
+    },
+    {
+      "name": "DsLogo",
+      "tier": "primitive",
+      "summary": "Logo prod’action, avec ou sans signature. Couleur héritée, largeur du parent.",
+      "use": [
+        "Accueil, pied de colonne, menu étroit, écran de chargement."
+      ],
+      "avoid": [
+        "Recomposer le logo en texte.",
+        "Signature sous 160 px de large : passer baseline à false."
+      ],
+      "figma": [
+        "1033:2317",
+        "1033:1743"
+      ],
+      "path": "app/components/primitives/DsLogo/DsLogo.vue",
+      "props": [
+        {
+          "name": "baseline",
+          "type": "boolean",
+          "required": false,
+          "default": "true",
+          "description": "Affiche « Bureau de gestion culturelle »."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "default": "'prod’action — Bureau de gestion culturelle'"
+        }
+      ],
+      "models": [],
+      "slots": [],
+      "emits": [],
+      "dependsOn": []
+    },
+    {
+      "name": "DsPill",
+      "tier": "primitive",
+      "summary": "Pastille de navigation, 30 px de haut.",
+      "use": [
+        "Entrée de navigation, bouton Menu / Fermer, retour."
+      ],
+      "avoid": [
+        "Action de la page : utiliser DsButton.",
+        "Étiquette non cliquable : utiliser DsTag."
+      ],
+      "figma": [
+        "1033:1704",
+        "1033:1706"
+      ],
+      "path": "app/components/primitives/DsPill/DsPill.vue",
+      "props": [
+        {
+          "name": "to",
+          "type": "string",
+          "required": false,
+          "description": "Destination : rend un lien. Sans `to` : un bouton (ex. Menu)."
+        },
+        {
+          "name": "current",
+          "type": "boolean",
+          "required": false,
+          "description": "Page en cours."
+        },
+        {
+          "name": "icon",
+          "type": "DsIconName",
+          "required": false
+        }
+      ],
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "emits": [],
+      "dependsOn": [
+        "DsIcon"
+      ]
+    },
+    {
+      "name": "DsRichText",
+      "tier": "primitive",
+      "summary": "HTML riche du champ writer de Kirby, avec la typographie du système.",
+      "use": [
+        "Contenu éditorial saisi dans le Panel."
+      ],
+      "avoid": [
+        "Texte simple : utiliser DsText.",
+        "Contenu saisi par un visiteur : risque d’injection."
+      ],
+      "figma": [
+        "1033:1808"
+      ],
+      "path": "app/components/primitives/DsRichText/DsRichText.vue",
+      "props": [
+        {
+          "name": "html",
+          "type": "string",
+          "required": true,
+          "description": "HTML de confiance produit par le champ `writer` de Kirby. Jamais une saisie de visiteur."
+        }
+      ],
+      "models": [],
+      "slots": [],
+      "emits": [],
+      "dependsOn": []
+    },
+    {
+      "name": "DsSelect",
+      "tier": "primitive",
+      "summary": "Liste déroulante à choix unique, utilisable au clavier.",
+      "use": [
+        "Choix parmi 4 options ou plus."
+      ],
+      "avoid": [
+        "Oui / non : utiliser DsCheckbox.",
+        "Navigation : utiliser DsNav."
+      ],
+      "figma": [
+        "1033:2464",
+        "1033:2411"
+      ],
+      "path": "app/components/primitives/DsSelect/DsSelect.vue",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "options",
+          "type": "DsOption[]",
+          "required": true
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false,
+          "default": "'Choisir'",
+          "description": "Texte affiché avant tout choix."
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "models": [
+        "v-model : string"
+      ],
+      "slots": [],
+      "emits": [],
+      "dependsOn": [
+        "DsField",
+        "DsIcon"
+      ]
+    },
+    {
+      "name": "DsTag",
+      "tier": "primitive",
+      "summary": "Étiquette non cliquable, en minuscules.",
+      "use": [
+        "Nommer la photo survolée ou affichée sur l’accueil."
+      ],
+      "avoid": [
+        "Élément cliquable : utiliser DsPill."
+      ],
+      "figma": [
+        "1033:2367"
+      ],
+      "path": "app/components/primitives/DsTag/DsTag.vue",
+      "props": [],
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "emits": [],
+      "dependsOn": []
+    },
+    {
+      "name": "DsText",
+      "tier": "primitive",
+      "summary": "Texte stylé. Seul moyen d’appliquer un style typographique.",
+      "use": [
+        "Tout texte affiché : titre, chapeau, libellé, méta."
+      ],
+      "avoid": [
+        "HTML riche venant de Kirby : utiliser DsRichText.",
+        "Régler font-size ou font-weight en CSS : ajouter un style dans tokens/typography.tokens.json."
+      ],
+      "figma": [
+        "1033:1713",
+        "1033:1716",
+        "1033:1714"
+      ],
+      "path": "app/components/primitives/DsText/DsText.vue",
+      "props": [
+        {
+          "name": "variant",
+          "type": "DsTextVariant",
+          "required": false,
+          "default": "'body'",
+          "description": "Style de texte. La liste vient de tokens/typography.tokens.json."
+        },
+        {
+          "name": "as",
+          "type": "string",
+          "required": false,
+          "default": "'p'",
+          "description": "Balise HTML. Le niveau de titre dépend de la page, pas du style."
+        },
+        {
+          "name": "tone",
+          "type": "'inherit' | 'primary' | 'muted' | 'subtle' | 'brand' | 'label'",
+          "required": false,
+          "default": "'inherit'",
+          "description": "`inherit` prend la couleur de la surface parente."
+        }
+      ],
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "emits": [],
+      "dependsOn": []
+    },
+    {
+      "name": "DsTextField",
+      "tier": "primitive",
+      "summary": "Champ texte sur une ou plusieurs lignes.",
+      "use": [
+        "Nom, structure, e-mail, téléphone, message."
+      ],
+      "avoid": [
+        "Choix dans une liste : utiliser DsSelect."
+      ],
+      "figma": [
+        "1033:2412",
+        "1033:2416",
+        "1033:2428"
+      ],
+      "path": "app/components/primitives/DsTextField/DsTextField.vue",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "type",
+          "type": "'text' | 'email' | 'tel' | 'url'",
+          "required": false
+        },
+        {
+          "name": "multiline",
+          "type": "boolean",
+          "required": false,
+          "description": "Champ de plusieurs lignes."
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false,
+          "description": "Un exemple de réponse, pas une consigne."
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "autocomplete",
+          "type": "string",
+          "required": false,
+          "description": "Valeur HTML `autocomplete` : name, email, tel, organization…"
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "models": [
+        "v-model : string"
+      ],
+      "slots": [],
+      "emits": [],
+      "dependsOn": [
+        "DsField"
+      ]
+    },
+    {
+      "name": "DsCallout",
+      "tier": "pattern",
+      "summary": "Encart blanc posé sur un panneau, avec une action.",
+      "use": [
+        "Orienter un public précis, ex. vers l’intranet."
+      ],
+      "avoid": [
+        "Message d’erreur ou de succès.",
+        "Plus d’un encart par panneau."
+      ],
+      "figma": [
+        "1033:2534"
+      ],
+      "path": "app/components/patterns/DsCallout/DsCallout.vue",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "emits": [],
+      "dependsOn": [
+        "DsText"
+      ]
+    },
+    {
+      "name": "DsCookieBanner",
+      "tier": "pattern",
+      "summary": "Bandeau de consentement. Accepter et refuser ont le même poids.",
+      "use": [
+        "Slot banner de DsStageLayout ou DsSplitLayout."
+      ],
+      "avoid": [
+        "Autres messages système."
+      ],
+      "figma": [
+        "1033:2387",
+        "885:82"
+      ],
+      "path": "app/components/patterns/DsCookieBanner/DsCookieBanner.vue",
+      "props": [
+        {
+          "name": "text",
+          "type": "string",
+          "required": false,
+          "default": "'Nous utilisons des cookies'"
+        }
+      ],
+      "models": [],
+      "slots": [],
+      "emits": [
+        "accept",
+        "manage",
+        "refuse"
+      ],
+      "dependsOn": [
+        "DsButton"
+      ]
+    },
+    {
+      "name": "DsCursorTag",
+      "tier": "pattern",
+      "summary": "DsTag qui suit la souris au-dessus d’une zone.",
+      "use": [
+        "Accueil, pour nommer la photo affichée."
+      ],
+      "avoid": [
+        "Information indisponible ailleurs : l’étiquette n’existe ni au clavier ni au toucher."
+      ],
+      "figma": [
+        "1033:2367"
+      ],
+      "path": "app/components/patterns/DsCursorTag/DsCursorTag.vue",
+      "props": [
+        {
+          "name": "target",
+          "type": "HTMLElement | null",
+          "required": true,
+          "description": "Zone suivie par l'étiquette."
+        }
+      ],
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "emits": [],
+      "dependsOn": [
+        "DsTag"
+      ]
+    },
+    {
+      "name": "DsDetailList",
+      "tier": "pattern",
+      "summary": "Paires libellé / valeur sur un panneau.",
+      "use": [
+        "compact : format, tarif, interlocuteur.",
+        "comfortable : personnes, adresse, horaires."
+      ],
+      "avoid": [
+        "Sur fond blanc : les couleurs sont prévues pour surface.panel.",
+        "Lignes cliquables : utiliser DsIndexList."
+      ],
+      "figma": [
+        "1033:1912",
+        "1033:2523"
+      ],
+      "path": "app/components/patterns/DsDetailList/DsDetailList.vue",
+      "props": [
+        {
+          "name": "items",
+          "type": "DsDetailItem[]",
+          "required": true
+        },
+        {
+          "name": "density",
+          "type": "'compact' | 'comfortable'",
+          "required": false,
+          "default": "'compact'",
+          "description": "compact : fiche de service. comfortable : coordonnées, sur toute la largeur du panneau."
+        }
+      ],
+      "models": [],
+      "slots": [],
+      "emits": [],
+      "dependsOn": []
+    },
+    {
+      "name": "DsForm",
+      "tier": "pattern",
+      "summary": "Conteneur de champs avec bouton d’envoi et message de résultat.",
+      "use": [
+        "Obligatoire autour des champs : il fournit le conteneur ds-form qui les met en colonnes."
+      ],
+      "avoid": [
+        "Y écrire la logique d’envoi : elle va dans un composable du projet."
+      ],
+      "figma": [
+        "1033:2411"
+      ],
+      "path": "app/components/patterns/DsForm/DsForm.vue",
+      "props": [
+        {
+          "name": "submitLabel",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "pending",
+          "type": "boolean",
+          "required": false,
+          "description": "Envoi en cours : bloque le bouton."
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "required": false,
+          "description": "Message de résultat, annoncé aux lecteurs d'écran."
+        }
+      ],
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "emits": [
+        "submit"
+      ],
+      "dependsOn": [
+        "DsButton"
+      ]
+    },
+    {
+      "name": "DsIndexList",
+      "tier": "pattern",
+      "summary": "Liste de lignes sélectionnables : le motif central du site.",
+      "use": [
+        "Services, artistes, équipe : tout index qui ouvre un détail.",
+        "readonly : liste de noms dont certains n’ont pas de lien.",
+        "Slot detail : accordéon en format étroit. Sans slot : la ligne mène à une page."
+      ],
+      "avoid": [
+        "Paires libellé / valeur : utiliser DsDetailList."
+      ],
+      "figma": [
+        "1033:1717",
+        "1033:1828",
+        "885:275",
+        "885:368"
+      ],
+      "path": "app/components/patterns/DsIndexList/DsIndexList.vue",
+      "props": [
+        {
+          "name": "items",
+          "type": "DsIndexItem[]",
+          "required": true
+        },
+        {
+          "name": "numbered",
+          "type": "boolean",
+          "required": false,
+          "description": "Liste ordonnée sémantiquement (`ol`). Les numéros visibles du format étroit restent décoratifs."
+        },
+        {
+          "name": "readonly",
+          "type": "boolean",
+          "required": false,
+          "description": "Liste de consultation : une ligne sans `to` n'est pas cliquable."
+        }
+      ],
+      "models": [
+        "v-model : string"
+      ],
+      "slots": [
+        "detail"
+      ],
+      "emits": [],
+      "dependsOn": [
+        "DsIcon"
+      ]
+    },
+    {
+      "name": "DsMediaViewer",
+      "tier": "pattern",
+      "summary": "Photo légendée en tête de panneau, avec précédent et suivant.",
+      "use": [
+        "Photos d’une compagnie ou d’une personne. Une seule photo : les flèches disparaissent."
+      ],
+      "avoid": [
+        "Photos plein écran de l’accueil : utiliser DsStageLayout."
+      ],
+      "figma": [
+        "1033:1800",
+        "1033:2119"
+      ],
+      "path": "app/components/patterns/DsMediaViewer/DsMediaViewer.vue",
+      "props": [
+        {
+          "name": "items",
+          "type": "DsMediaItem[]",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Nom accessible, ex. « Photos de l’Ensemble Oro »."
+        }
+      ],
+      "models": [
+        "v-model:index : number"
+      ],
+      "slots": [],
+      "emits": [],
+      "dependsOn": [
+        "DsIconButton"
+      ]
+    },
+    {
+      "name": "DsMenu",
+      "tier": "pattern",
+      "summary": "Menu plein écran du format étroit.",
+      "use": [
+        "Rendu par DsNav ; pas d’usage direct."
+      ],
+      "avoid": [
+        "Toute autre fenêtre modale."
+      ],
+      "figma": [
+        "885:207"
+      ],
+      "path": "app/components/patterns/DsMenu/DsMenu.vue",
+      "props": [
+        {
+          "name": "links",
+          "type": "DsLink[]",
+          "required": true
+        },
+        {
+          "name": "current",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "action",
+          "type": "DsLink",
+          "required": false
+        },
+        {
+          "name": "social",
+          "type": "DsSocialLink[]",
+          "required": false
+        }
+      ],
+      "models": [
+        "v-model:open : boolean"
+      ],
+      "slots": [],
+      "emits": [],
+      "dependsOn": [
+        "DsButton",
+        "DsIcon",
+        "DsLogo",
+        "DsPill",
+        "DsSocialLinks"
+      ]
+    },
+    {
+      "name": "DsNav",
+      "tier": "pattern",
+      "summary": "Navigation principale : pastilles en format large, bouton Menu en format étroit.",
+      "use": [
+        "Une fois par page, dans le slot nav d’un layout."
+      ],
+      "avoid": [
+        "Filtres ou onglets dans une page."
+      ],
+      "figma": [
+        "1033:1703",
+        "885:275",
+        "885:338"
+      ],
+      "path": "app/components/patterns/DsNav/DsNav.vue",
+      "props": [
+        {
+          "name": "links",
+          "type": "(DsLink & { shortLabel?: string })[]",
+          "required": true,
+          "description": "`shortLabel` sert à la pastille courante en format étroit."
+        },
+        {
+          "name": "current",
+          "type": "string",
+          "required": false,
+          "description": "`to` de la page en cours."
+        },
+        {
+          "name": "back",
+          "type": "DsLink",
+          "required": false,
+          "description": "Lien de retour, format étroit uniquement (fiche artiste)."
+        },
+        {
+          "name": "action",
+          "type": "DsLink",
+          "required": false,
+          "description": "Bouton du menu étroit (intranet)."
+        },
+        {
+          "name": "social",
+          "type": "DsSocialLink[]",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "default": "'Navigation principale'"
+        }
+      ],
+      "models": [],
+      "slots": [],
+      "emits": [],
+      "dependsOn": [
+        "DsIcon",
+        "DsMenu",
+        "DsPill"
+      ]
+    },
+    {
+      "name": "DsPageHeader",
+      "tier": "pattern",
+      "summary": "En-tête de page : titre, précision, chapeau, filet fort.",
+      "use": [
+        "Une fois par page, en tête de la colonne d’index. Porte le h1."
+      ],
+      "avoid": [
+        "Titre du panneau : utiliser DsPanelContent."
+      ],
+      "figma": [
+        "1033:1712",
+        "1033:1715",
+        "1033:2408"
+      ],
+      "path": "app/components/patterns/DsPageHeader/DsPageHeader.vue",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "note",
+          "type": "string",
+          "required": false,
+          "description": "Précision courte : à droite en format large, sous le titre en format étroit."
+        },
+        {
+          "name": "lead",
+          "type": "string",
+          "required": false,
+          "description": "Chapeau. Masqué en format étroit, comme dans la maquette."
+        }
+      ],
+      "models": [],
+      "slots": [],
+      "emits": [],
+      "dependsOn": [
+        "DsText"
+      ]
+    },
+    {
+      "name": "DsPanelContent",
+      "tier": "pattern",
+      "summary": "Contenu d’un panneau : titre, puis texte, liste et action empilés.",
+      "use": [
+        "Tout contenu du slot panel, et le slot detail de DsIndexList."
+      ],
+      "avoid": [
+        "Coordonnées pleine largeur : DsDetailList comfortable, directement dans le panneau."
+      ],
+      "figma": [
+        "1033:1908",
+        "1033:1806"
+      ],
+      "path": "app/components/patterns/DsPanelContent/DsPanelContent.vue",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "description": "Facultatif dans le slot `detail` de DsIndexList : la ligne porte déjà le titre."
+        },
+        {
+          "name": "belowMedia",
+          "type": "boolean",
+          "required": false,
+          "description": "Contenu placé sous une photo : titre plus petit, marges réduites."
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "required": false,
+          "description": "Invitation à défiler, format large uniquement."
+        }
+      ],
+      "models": [],
+      "slots": [
+        "default"
+      ],
+      "emits": [],
+      "dependsOn": [
+        "DsIcon",
+        "DsText"
+      ]
+    },
+    {
+      "name": "DsRail",
+      "tier": "pattern",
+      "summary": "Bande de marque : verticale en format large, horizontale en format étroit.",
+      "use": [
+        "Une fois par page, dans le slot rail d’un layout."
+      ],
+      "avoid": [
+        "Y ajouter de la navigation : elle est dans DsNav."
+      ],
+      "figma": [
+        "1033:1781",
+        "885:275"
+      ],
+      "path": "app/components/patterns/DsRail/DsRail.vue",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Signature affichée le long de la bande."
+        },
+        {
+          "name": "link",
+          "type": "DsLink",
+          "required": false,
+          "description": "Accès intranet."
+        },
+        {
+          "name": "social",
+          "type": "DsSocialLink[]",
+          "required": false,
+          "description": "Format large uniquement ; le menu les reprend en format étroit."
+        }
+      ],
+      "models": [],
+      "slots": [],
+      "emits": [],
+      "dependsOn": [
+        "DsIcon",
+        "DsSocialLinks"
+      ]
+    },
+    {
+      "name": "DsSocialLinks",
+      "tier": "pattern",
+      "summary": "Groupe d’icônes de contact et de réseaux.",
+      "use": [
+        "Bande verticale, menu étroit."
+      ],
+      "avoid": [
+        "Partage de contenu."
+      ],
+      "figma": [
+        "1033:1782"
+      ],
+      "path": "app/components/patterns/DsSocialLinks/DsSocialLinks.vue",
+      "props": [
+        {
+          "name": "links",
+          "type": "DsSocialLink[]",
+          "required": true
+        },
+        {
+          "name": "direction",
+          "type": "'row' | 'column'",
+          "required": false,
+          "default": "'row'"
+        }
+      ],
+      "models": [],
+      "slots": [],
+      "emits": [],
+      "dependsOn": [
+        "DsIconButton"
+      ]
+    },
+    {
+      "name": "DsSplitLayout",
+      "tier": "layout",
+      "summary": "Écran partagé : index à gauche, bande, panneau à droite.",
+      "use": [
+        "Toutes les pages sauf l’accueil."
+      ],
+      "avoid": [
+        "Accueil : utiliser DsStageLayout.",
+        "L’imbriquer dans un autre layout."
+      ],
+      "figma": [
+        "1033:1700",
+        "1033:1811",
+        "1033:1932",
+        "1033:2396"
+      ],
+      "path": "app/components/layouts/DsSplitLayout/DsSplitLayout.vue",
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": false,
+          "description": "Panneau ouvert. Fermé, l'index prend toute la largeur."
+        },
+        {
+          "name": "narrow",
+          "type": "'index' | 'panel' | 'stack'",
+          "required": false,
+          "default": "'index'",
+          "description": "Format étroit : `index` ou `panel` seul (l'autre est une page à part ou un accordéon), `stack` empile les deux."
+        },
+        {
+          "name": "panelLabel",
+          "type": "string",
+          "required": false,
+          "default": "'Détail'",
+          "description": "Nom accessible du panneau."
+        },
+        {
+          "name": "homeTo",
+          "type": "string",
+          "required": false,
+          "default": "'/'",
+          "description": "Destination du logo."
+        }
+      ],
+      "models": [],
+      "slots": [
+        "rail",
+        "nav",
+        "default",
+        "panel",
+        "banner"
+      ],
+      "emits": [],
+      "dependsOn": [
+        "DsLogo"
+      ]
+    },
+    {
+      "name": "DsStageLayout",
+      "tier": "layout",
+      "summary": "Accueil plein écran : photos, logo, étiquette du curseur.",
+      "use": [
+        "Page d’accueil uniquement."
+      ],
+      "avoid": [
+        "Toute page avec du texte à lire."
+      ],
+      "figma": [
+        "1033:2316",
+        "885:82"
+      ],
+      "path": "app/components/layouts/DsStageLayout/DsStageLayout.vue",
+      "props": [
+        {
+          "name": "slides",
+          "type": "(DsMediaItem & { id: string, label: string, light?: boolean })[]",
+          "required": true,
+          "description": "`label` : texte de l'étiquette, ex. « Ensemble Oro ». `light` : photo claire, le logo passe en noir."
+        },
+        {
+          "name": "interval",
+          "type": "number",
+          "required": false,
+          "default": "5000",
+          "description": "Défilement automatique en ms. 0 : aucun."
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "required": false,
+          "default": "'Touchez à gauche ou à droite · défilement auto'",
+          "description": "Consigne de défilement, format étroit uniquement."
+        }
+      ],
+      "models": [
+        "v-model:index : number"
+      ],
+      "slots": [
+        "rail",
+        "nav",
+        "banner"
+      ],
+      "emits": [],
+      "dependsOn": [
+        "DsCursorTag",
+        "DsLogo",
+        "DsTag",
+        "DsText"
+      ]
+    }
+  ]
+}

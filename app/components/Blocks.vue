@@ -1,9 +1,12 @@
 <template>
-  <article class="v-blocks">
-    <h1
+  <DsSplitLayout class="v-blocks">
+    <template #rail><SiteRail /></template>
+    <template #nav><SiteNav /></template>
+
+    <DsPageHeader
       v-if="hasText(title)"
-      class="v-blocks__title g-h1"
-    >{{ title }}</h1>
+      :title="title"
+    />
 
     <template
       v-for="block in visibleBlocks"
@@ -32,12 +35,16 @@
     </template>
 
     <slot />
-  </article>
+  </DsSplitLayout>
 </template>
 
 <script lang="ts" setup>
 import type { KirbyBlockAny } from '#shared/types/kirby-blocks'
 
+/**
+ * Page Kirby : cadre du site, titre, puis un composant par block.
+ * Dépendances projet : design system (`Ds*`), `SiteRail`, `SiteNav`, `hasText` (app/utils/kirby.ts).
+ */
 const props = defineProps<{
   title?: string | null
   blocks: KirbyBlockAny[]
@@ -45,19 +52,3 @@ const props = defineProps<{
 
 const visibleBlocks = computed<KirbyBlockAny[]>(() => props.blocks.filter(block => !block.isHidden))
 </script>
-
-<style lang="scss" scoped>
-@use '~/assets/scss/_variables.scss' as *;
-
-.v-blocks {
-  container: blocks / inline-size;
-  width: 100%;
-  max-width: $content-max-width;
-  margin-inline: auto;
-  padding: $space-lg $space-md;
-}
-
-.v-blocks__title {
-  margin: 0 0 $space-lg;
-}
-</style>

@@ -1,0 +1,22 @@
+{
+  "$description": "Mode « Orange » de la collection Figma « Thème ». Ne liste que ce qui diffère du thème par défaut (Rose). Activation : data-ds-theme=\"orange\".",
+  "color": {
+    "surface": {
+      "panel": { "$value": "{color.rose}" },
+      "selected": { "$value": "{color.orange}" },
+      "menu": { "$value": "{color.orange}" },
+      "tag": { "$value": "{color.orange}" }
+    },
+    "text": {
+      "on-panel": { "$value": "{color.petrol}" },
+      "on-panel-label": { "$value": "{color.petrol}", "$extensions": { "note": "Figma indique orange sur rose : contraste 1,6:1, illisible. Pétrole à la place." } },
+      "on-rail-marker": { "$value": "{color.orange}" }
+    },
+    "border": { "on-panel": { "$value": "{color.petrol}" }, "focus": { "$value": "{color.white}" } },
+    "action": {
+      "primary": { "$value": "{color.orange}" },
+      "on-primary": { "$value": "{color.petrol}", "$extensions": { "note": "Non défini dans Figma. Le blanc sur orange ne passerait pas (2,2:1)." } },
+      "accent": { "$value": "{color.orange}" }
+    }
+  }
+}

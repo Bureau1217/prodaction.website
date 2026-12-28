@@ -1,0 +1,66 @@
+{
+  "$description": "NIVEAU 1 — RÉFÉRENCE. Valeurs brutes de la charte. Interdit dans les composants : seuls les niveaux 2 et 3 y ont accès.",
+  "color": {
+    "$type": "color",
+    "petrol": { "$value": "#034f57", "$description": "Vert pétrole de la charte", "$extensions": { "figma": "color/petrol" } },
+    "rose": { "$value": "#fbd5fd", "$description": "Rose de la charte", "$extensions": { "figma": "color/rose" } },
+    "orange": { "$value": "#ff9619", "$description": "Orange de la charte", "$extensions": { "figma": "color/orange" } },
+    "ink": { "$value": "#0f0f0f", "$description": "Noir", "$extensions": { "figma": "color/ink" } },
+    "white": { "$value": "#ffffff", "$extensions": { "figma": "color/white" } },
+    "grey-600": { "$value": "#6a6a6a", "$extensions": { "figma": "color/grey-600" } },
+    "grey-500": { "$value": "#8a8a8a", "$extensions": { "figma": "color/grey-500" } },
+    "grey-400": { "$value": "#9a9a9a", "$extensions": { "figma": "color/grey-400" } },
+    "grey-200": { "$value": "#dddddd", "$extensions": { "figma": "color/grey-200" } },
+    "grey-100": { "$value": "#eeeeee", "$extensions": { "figma": "color/grey-100" } },
+    "grey-50": { "$value": "#f6f6f6", "$extensions": { "figma": "color/grey-50" } },
+    "green-700": { "$value": "#15803d", "$extensions": { "figma": "status/success" } },
+    "green-100": { "$value": "#dcfce7", "$extensions": { "figma": "status/success-bg" } },
+    "amber-700": { "$value": "#b45309", "$extensions": { "figma": "status/warning" } },
+    "amber-100": { "$value": "#fef3c7", "$extensions": { "figma": "status/warning-bg" } },
+    "red-700": { "$value": "#b91c1c", "$extensions": { "figma": "status/danger" } },
+    "red-100": { "$value": "#fee2e2", "$extensions": { "figma": "status/danger-bg" } },
+    "blue-700": { "$value": "#1d4ed8", "$extensions": { "figma": "status/info" } },
+    "blue-100": { "$value": "#dbeafe", "$extensions": { "figma": "status/info-bg" } },
+    "slate-700": { "$value": "#334155", "$extensions": { "figma": "status/neutral" } },
+    "slate-100": { "$value": "#eef2f7", "$extensions": { "figma": "status/neutral-bg" } }
+  },
+  "space": {
+    "$type": "dimension",
+    "$description": "Le nom est la valeur en px. Les pas sans `figma` complètent l’échelle Figma (valeurs utilisées dans les maquettes mais absentes des variables).",
+    "4": { "$value": "4px", "$extensions": { "figma": "space/4" } },
+    "6": { "$value": "6px", "$extensions": { "figma": "space/6" } },
+    "8": { "$value": "8px", "$extensions": { "figma": "space/8" } },
+    "12": { "$value": "12px", "$extensions": { "figma": "space/12" } },
+    "16": { "$value": "16px", "$extensions": { "figma": "space/16" } },
+    "24": { "$value": "24px", "$extensions": { "figma": "space/24" } },
+    "28": { "$value": "28px" },
+    "32": { "$value": "32px", "$extensions": { "figma": "space/32" } },
+    "40": { "$value": "40px", "$extensions": { "figma": "space/40" } },
+    "56": { "$value": "56px" }
+  },
+  "radius": {
+    "$type": "dimension",
+    "0": { "$value": "0px" },
+    "4": { "$value": "4px", "$extensions": { "figma": "radius/xs" } },
+    "14": { "$value": "14px", "$extensions": { "figma": "radius/m" } },
+    "20": { "$value": "20px", "$extensions": { "figma": "radius/l" } },
+    "full": { "$value": "999px", "$extensions": { "figma": "radius/pill" } }
+  },
+  "font-family": {
+    "$type": "fontFamily",
+    "display": { "$value": "'Euclid Flex Ecal', 'Work Sans', system-ui, sans-serif", "$description": "Titres de page uniquement. Police sous licence, non fournie : voir assets/scss/_fonts.scss." },
+    "text": { "$value": "'Work Sans', system-ui, sans-serif", "$description": "Tout le reste" }
+  },
+  "font-weight": {
+    "$type": "fontWeight",
+    "light": { "$value": 300 },
+    "regular": { "$value": 400 },
+    "medium": { "$value": 500 }
+  },
+  "duration": {
+    "$type": "duration",
+    "$description": "Proposition : Figma ne définit aucune animation.",
+    "150": { "$value": "150ms" },
+    "800": { "$value": "800ms" }
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "$description": "NIVEAU 2 — SÉMANTIQUE. Le nom dit l’usage, jamais l’apparence. C’est l’API des composants.",
+  "color": {
+    "$type": "color",
+    "surface": {
+      "page": { "$value": "{color.white}", "$description": "Fond des pages et des champs", "$extensions": { "figma": "bg/page" } },
+      "panel": { "$value": "{color.petrol}", "$description": "Panneau de détail", "$extensions": { "figma": "bg/panel" } },
+      "rail": { "$value": "{color.petrol}", "$description": "Bande verticale (large) ou horizontale (étroit)" },
+      "selected": { "$value": "{color.rose}", "$description": "Ligne active, option survolée, champ ouvert", "$extensions": { "figma": "accent" } },
+      "menu": { "$value": "{color.rose}", "$description": "Menu plein écran (étroit)" },
+      "banner": { "$value": "{color.petrol}", "$description": "Bandeau cookies, fond de chargement" },
+      "tag": { "$value": "{color.rose}", "$description": "Étiquette du curseur", "$extensions": { "figma": "cursor-tag", "note": "La variable Figma vaut orange ; la page Export utilise rose. Export fait foi." } },
+      "media": { "$value": "{color.ink}", "$description": "Fond sous une image pendant son chargement" }
+    },
+    "text": {
+      "primary": { "$value": "{color.ink}", "$description": "Texte principal sur surface.page", "$extensions": { "figma": "text/primary" } },
+      "muted": { "$value": "{color.grey-600}", "$description": "Texte secondaire, méta, chapeau", "$extensions": { "figma": "text/muted" } },
+      "subtle": { "$value": "{color.grey-500}", "$description": "Index décoratif 01, 02… Jamais pour une information" },
+      "placeholder": { "$value": "{color.grey-400}", "$description": "Exemple dans un champ vide" },
+      "brand": { "$value": "{color.petrol}", "$description": "Texte de marque sur surface.page" },
+      "on-panel": { "$value": "{color.white}", "$description": "Texte sur surface.panel", "$extensions": { "figma": "text/on-panel" } },
+      "on-panel-label": { "$value": "{color.rose}", "$description": "Libellés sur surface.panel", "$extensions": { "figma": "text/panel-label" } },
+      "on-rail": { "$value": "{color.white}", "$description": "Texte sur surface.rail" },
+      "on-rail-marker": { "$value": "{color.rose}", "$description": "Point « Intranet » sur surface.rail" },
+      "on-selected": { "$value": "{color.petrol}", "$description": "Texte sur surface.selected", "$extensions": { "figma": "text/on-accent" } },
+      "on-menu": { "$value": "{color.petrol}", "$description": "Texte sur surface.menu" },
+      "on-banner": { "$value": "{color.white}", "$description": "Texte sur surface.banner" },
+      "on-tag": { "$value": "{color.petrol}", "$description": "Texte sur surface.tag" },
+      "on-media": { "$value": "{color.white}", "$description": "Légende et logo sur une photo" }
+    },
+    "border": {
+      "strong": { "$value": "{color.ink}", "$description": "Contour de pastille, filet d’en-tête", "$extensions": { "figma": "border/strong" } },
+      "subtle": { "$value": "{color.grey-200}", "$description": "Filet entre deux lignes", "$extensions": { "figma": "border/subtle" } },
+      "brand": { "$value": "{color.petrol}", "$description": "Contour d’un bouton secondaire" },
+      "on-panel": { "$value": "{color.white}", "$description": "Filet sur surface.panel" },
+      "focus": { "$value": "{color.orange}", "$description": "Anneau de focus clavier (cœur)" },
+      "focus-gap": { "$value": "{color.ink}", "$description": "Anneau de focus clavier (contour, garantit le contraste sur tout fond)" }
+    },
+    "action": {
+      "primary": { "$value": "{color.petrol}", "$description": "Fond du bouton principal et de la pastille courante", "$extensions": { "figma": "action/primary" } },
+      "on-primary": { "$value": "{color.white}", "$description": "Texte sur action.primary" },
+      "accent": { "$value": "{color.rose}", "$description": "Fond du bouton posé sur un panneau" },
+      "on-accent": { "$value": "{color.petrol}", "$description": "Texte sur action.accent" },
+      "neutral": { "$value": "{color.white}", "$description": "Fond de pastille et de bouton neutre" },
+      "on-neutral": { "$value": "{color.ink}", "$description": "Texte sur action.neutral" }
+    },
+    "status": {
+      "success": { "$value": "{color.green-700}" },
+      "success-surface": { "$value": "{color.green-100}" },
+      "warning": { "$value": "{color.amber-700}" },
+      "warning-surface": { "$value": "{color.amber-100}" },
+      "danger": { "$value": "{color.red-700}", "$description": "Aussi : message d’erreur d’un champ" },
+      "danger-surface": { "$value": "{color.red-100}" },
+      "info": { "$value": "{color.blue-700}" },
+      "info-surface": { "$value": "{color.blue-100}" },
+      "neutral": { "$value": "{color.slate-700}" },
+      "neutral-surface": { "$value": "{color.slate-100}" }
+    }
+  },
+  "space": {
+    "$type": "dimension",
+    "inset": {
+      "$description": "Marge INTÉRIEURE d’un élément (padding)",
+      "xs": { "$value": "{space.4}" },
+      "s": { "$value": "{space.8}" },
+      "m": { "$value": "{space.12}", "$description": "Padding vertical d’une ligne" },
+      "l": { "$value": "{space.16}", "$description": "Padding horizontal d’une pastille" },
+      "xl": { "$value": "{space.24}", "$description": "Padding horizontal d’un bouton" },
+      "2xl": { "$value": "{space.28}", "$description": "Padding d’un encart" }
+    },
+    "stack": {
+      "$description": "Écart VERTICAL entre deux éléments empilés",
+      "xs": { "$value": "{space.4}" },
+      "s": { "$value": "{space.8}" },
+      "m": { "$value": "{space.16}" },
+      "l": { "$value": "{space.24}" },
+      "xl": { "$value": "{space.40}" },
+      "2xl": { "$value": "{space.56}", "$description": "Haut d’un panneau, dégagement sous la navigation flottante" }
+    },
+    "inline": {
+      "$description": "Écart HORIZONTAL entre deux éléments côte à côte",
+      "xs": { "$value": "{space.4}" },
+      "s": { "$value": "{space.6}", "$description": "Entre deux pastilles" },
+      "m": { "$value": "{space.8}", "$description": "Icône et texte" },
+      "l": { "$value": "{space.12}", "$description": "Nom et méta d’une ligne" }
+    },
+    "gutter": {
+      "$description": "Marge entre le contenu et le bord d’une ZONE de l’écran",
+      "screen": { "$value": "{space.12}", "$description": "Éléments flottants : navigation, bandeau cookies" },
+      "page": { "$value": "{space.16}", "$description": "Colonne d’index" },
+      "media": { "$value": "{space.24}", "$description": "Légende et texte sous une photo" },
+      "panel": { "$value": "{space.40}", "$description": "Panneau de détail" }
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "none": { "$value": "{radius.0}", "$description": "Lignes, panneaux, encarts" },
+    "mark": { "$value": "{radius.4}", "$description": "Petits repères" },
+    "popover": { "$value": "{radius.14}", "$description": "Liste déroulante" },
+    "banner": { "$value": "{radius.20}", "$description": "Bandeau en format étroit" },
+    "control": { "$value": "{radius.full}", "$description": "Tout ce qui se clique : bouton, pastille, icône" }
+  },
+  "border-width": {
+    "$type": "dimension",
+    "hairline": { "$value": "1px" },
+    "focus": { "$value": "3px" }
+  },
+  "shadow": {
+    "$type": "shadow",
+    "popover": { "$value": "0 14px 32px rgb(3 79 87 / 28%), 0 2px 6px rgb(0 0 0 / 12%)", "$description": "Liste déroulante. Seule ombre du système" }
+  },
+  "gradient": {
+    "$type": "gradient",
+    "media-caption": { "$value": "linear-gradient(to bottom, rgb(0 0 0 / 55%), rgb(0 0 0 / 0%))", "$description": "Voile sous la légende d’une photo" }
+  },
+  "motion": {
+    "$type": "transition",
+    "feedback": { "$value": "150ms ease", "$description": "Survol, sélection" },
+    "layout-duration": { "$value": "800ms", "$description": "Durée du glissement de la bande et du panneau" },
+    "layout-easing": { "$value": "cubic-bezier(0.65, 0, 0.35, 1)", "$description": "Départ et arrivée progressifs du glissement" },
+    "layout": { "$value": "var(--ds-motion-layout-duration) var(--ds-motion-layout-easing)", "$description": "Glissement de la bande et du panneau : durée et courbe réunies" }
+  },
+  "layer": {
+    "$type": "number",
+    "raised": { "$value": 1, "$description": "Navigation au-dessus d’une photo" },
+    "popover": { "$value": 10 },
+    "banner": { "$value": 20 },
+    "cursor": { "$value": 30 }
+  }
+}

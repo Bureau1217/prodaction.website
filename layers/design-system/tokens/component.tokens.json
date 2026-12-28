@@ -1,0 +1,32 @@
+{
+  "$description": "NIVEAU 3 — COMPOSANT. Dimensions propres à un composant, impossibles à exprimer avec l’espacement. Pas de couleur ici.",
+  "size": {
+    "$type": "dimension",
+    "control-s": { "$value": "30px", "$description": "Pastille de navigation", "$extensions": { "figma": "layout/pill-height" } },
+    "control-m": { "$value": "36px", "$description": "Bouton secondaire" },
+    "control-l": { "$value": "44px", "$description": "Bouton d’un panneau" },
+    "control-xl": { "$value": "48px", "$description": "Envoi de formulaire" },
+    "icon-button": { "$value": "34px", "$description": "Rond réseau social" },
+    "icon-s": { "$value": "10px", "$description": "Flèche dans un bouton, repère d’option" },
+    "icon-m": { "$value": "16px", "$description": "Icône dans un rond, case à cocher" },
+    "icon-l": { "$value": "32px", "$description": "Flèches de la visionneuse" },
+    "target": { "$value": "44px", "$description": "Zone tactile minimale" },
+    "row": { "$value": "49px", "$description": "Ligne d’index et champ, filet compris" },
+    "rail": { "$value": "46px", "$description": "Largeur de la bande verticale", "$extensions": { "figma": "layout/strip" } },
+    "rail-bar": { "$value": "36px", "$description": "Hauteur de la bande horizontale" },
+    "rail-link": { "$value": "106px", "$description": "Case « Intranet » de la bande" },
+    "field-label": { "$value": "150px", "$description": "Colonne des libellés de formulaire" },
+    "detail-label": { "$value": "180px", "$description": "Colonne des libellés, liste compacte" },
+    "contact-label": { "$value": "200px", "$description": "Colonne des libellés, liste ample" },
+    "button-wide": { "$value": "280px", "$description": "Bouton d’appel dans un panneau" },
+    "textarea": { "$value": "150px", "$description": "Hauteur du champ message" },
+    "logo-footer": { "$value": "167px", "$description": "Logo en pied de colonne" },
+    "logo-stage": { "$value": "940px", "$description": "Logo de l’accueil" },
+    "measure": { "$value": "600px", "$description": "Largeur de lecture maximale" },
+    "progress": { "$value": "3px", "$description": "Segments de progression de l’accueil" }
+  },
+  "ratio": {
+    "$type": "number",
+    "panel-media": { "$value": "697 / 780", "$description": "Photo en tête de panneau" }
+  }
+}

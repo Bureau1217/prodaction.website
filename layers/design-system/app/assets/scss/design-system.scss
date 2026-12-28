@@ -1,0 +1,53 @@
+// Point d'entrée global du design system, chargé par nuxt.config.ts.
+@use 'fonts.scss';
+@use 'tokens.generated.scss';
+@use 'typography.generated.scss';
+
+// Base sans spécificité (:where) : le projet peut toujours la surcharger.
+:where([class*='v-ds-'], [class*='v-ds-'] *) {
+  box-sizing: border-box;
+}
+
+:where([class*='v-ds-']) :where(h1, h2, h3, p, ul, ol, dl, dd, figure) {
+  margin: 0;
+  padding: 0;
+}
+
+// Anneau de focus unique : lisible sur blanc, pétrole, rose et photo.
+[class*='v-ds-']:focus-visible {
+  outline: var(--ds-border-width-focus) solid var(--ds-color-border-focus);
+  outline-offset: 0;
+  box-shadow: 0 0 0 calc(var(--ds-border-width-focus) + var(--ds-border-width-hairline)) var(--ds-color-border-focus-gap);
+}
+
+// Changement de page : la bande glisse vers sa nouvelle place, le panneau entre ou sort collé à elle.
+// Le reste de la page change en coupe franche.
+@keyframes ds-panel-in { from { transform: translateX(100%); } }
+@keyframes ds-panel-out { to { transform: translateX(100%); } }
+
+::view-transition-group(*) { animation-duration: var(--ds-motion-layout-duration); animation-timing-function: var(--ds-motion-layout-easing); }
+::view-transition-old(root) { display: none; }
+::view-transition-new(root) { animation: none; }
+::view-transition-old(ds-rail) { display: none; }
+::view-transition-new(ds-rail) { animation: none; }
+::view-transition-old(ds-panel) { display: none; }
+::view-transition-new(ds-panel) { animation: none; }
+::view-transition-new(ds-panel):only-child { animation: ds-panel-in var(--ds-motion-layout) both; }
+::view-transition-old(ds-panel):only-child { display: block; animation: ds-panel-out var(--ds-motion-layout) both; }
+::view-transition-group(ds-rail) { z-index: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ds-motion-feedback: 0ms;
+    --ds-motion-layout-duration: 0ms;
+  }
+}
+
+.g-ds-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
