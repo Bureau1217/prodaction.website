@@ -32,6 +32,8 @@ export interface DsMediaItem {
   src: string
   alt: string
   caption?: string
+  /** Ex. « Photo © Nom » : à la suite de la légende en format large, dessous en format étroit. */
+  credit?: string
   /** Point à garder visible au recadrage, valeur CSS `object-position`, ex. « 50% 30% ». */
   focus?: string
 }

@@ -9,7 +9,7 @@
     >
       <DsText
         :variant="belowMedia ? 'title-item' : 'title-panel'"
-        as="h2"
+        :as="titleAs"
       >{{ title }}</DsText>
       <DsText
         v-if="hint"
@@ -23,14 +23,16 @@
 </template>
 
 <script lang="ts" setup>
-defineProps<{
+withDefaults(defineProps<{
   /** Facultatif dans le slot `detail` de DsIndexList : la ligne porte déjà le titre. */
   title?: string
+  /** `h1` quand la fiche est une page à part entière. */
+  titleAs?: 'h1' | 'h2'
   /** Contenu placé sous une photo : titre plus petit, marges réduites. */
   belowMedia?: boolean
   /** Invitation à défiler, format large uniquement. */
   hint?: string
-}>()
+}>(), { titleAs: 'h2' })
 </script>
 
 <style lang="scss" scoped>
@@ -43,6 +45,13 @@ defineProps<{
   padding: var(--ds-space-stack-l) var(--ds-space-gutter-page) var(--ds-space-stack-xl);
 
   :slotted(.v-ds-detail-list) { width: 100%; margin-block-start: var(--ds-space-stack-m); }
+  :slotted(.v-ds-text) { margin-block: var(--ds-space-stack-s) calc(var(--ds-space-stack-l) * -1); }
+}
+
+.v-ds-panel-content--below-media { gap: var(--ds-space-stack-m); padding-block-end: var(--ds-space-stack-m); }
+
+@container ds-shell (max-width: #{$ds-breakpoint-shell}) {
+  .v-ds-panel-content :slotted(.v-ds-button--width-wide) { width: 100%; }
 }
 
 .v-ds-panel-content__top { display: flex; align-items: baseline; justify-content: space-between; gap: var(--ds-space-inline-l); width: 100%; }

@@ -19,7 +19,7 @@
       >
       <button
         :id="id"
-        class="v-ds-select__trigger g-ds-button"
+        class="v-ds-select__trigger"
         type="button"
         role="combobox"
         aria-haspopup="listbox"
@@ -138,6 +138,9 @@ function onKeydown(event: KeyboardEvent): void {
 </script>
 
 <style lang="scss" scoped>
+@use '../../../assets/scss/breakpoints.generated' as *;
+@use '../../../assets/scss/type.generated' as type;
+
 .v-ds-select__trigger {
   display: flex;
   align-items: center;
@@ -152,6 +155,8 @@ function onKeydown(event: KeyboardEvent): void {
   color: var(--ds-color-text-brand);
   text-align: start;
   cursor: pointer;
+
+  @include type.body;
 
   &:focus-visible { outline: 0; box-shadow: none; }
 
@@ -190,6 +195,10 @@ function onKeydown(event: KeyboardEvent): void {
 }
 
 .v-ds-select__option--cursor { background: var(--ds-color-surface-selected); color: var(--ds-color-text-on-selected); }
+
+@container ds-form (min-width: #{$ds-breakpoint-row}) {
+  .v-ds-select__trigger { @include type.button; }
+}
 </style>
 
 <style lang="scss">

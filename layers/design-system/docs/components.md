@@ -106,7 +106,7 @@ Logo prod’action, avec ou sans signature. Couleur héritée, largeur du parent
 | Prop | Type | Défaut | Note |
 |---|---|---|---|
 | `baseline` | `boolean` | `true` | Affiche « Bureau de gestion culturelle ». |
-| `label` | `string` | `'prod’action — Bureau de gestion culturelle'` |  |
+| `label` | `string` | `'prod’action - Bureau de gestion culturelle'` |  |
 
 - Figma : 1033:2317, 1033:1743
 
@@ -245,7 +245,7 @@ Paires libellé / valeur sur un panneau.
 
 ### DsForm
 Conteneur de champs avec bouton d’envoi et message de résultat.
-- Utiliser : Obligatoire autour des champs : il fournit le conteneur ds-form qui les met en colonnes.
+- Utiliser : Obligatoire autour des champs : il fournit le conteneur ds-form qui les met en colonnes. Deux champs courts côte à côte en format étroit : les entourer de `<div class="v-ds-form__pair">`.
 - Éviter : Y écrire la logique d’envoi : elle va dans un composable du projet.
 
 | Prop | Type | Défaut | Note |
@@ -288,7 +288,7 @@ Photo légendée en tête de panneau, avec précédent et suivant.
 
 ### DsMenu
 Menu plein écran du format étroit.
-- Utiliser : Rendu par DsNav ; pas d’usage direct.
+- Utiliser : Rendu par DsRail ; pas d’usage direct.
 - Éviter : Toute autre fenêtre modale.
 
 | Prop | Type | Défaut | Note |
@@ -296,13 +296,27 @@ Menu plein écran du format étroit.
 | `links` * | `DsLink[]` |  |  |
 | `current` | `string` |  |  |
 | `action` | `DsLink` |  |  |
+| `link` | `DsLink` |  | Accès intranet, repris dans la barre. |
 | `social` | `DsSocialLink[]` |  |  |
 
 - Modèle : `v-model:open : boolean`
-- Figma : 885:207
+- Figma : 1092:527
+
+### DsMenuBar
+Barre du format étroit : ouvre ou ferme le menu, et porte l’accès intranet.
+- Utiliser : Rendue par DsRail en haut de page et par DsMenu sous la liste ; pas d’usage direct.
+- Éviter : Le format large : la bande verticale de DsRail la remplace.
+
+| Prop | Type | Défaut | Note |
+|---|---|---|---|
+| `open` | `boolean` |  |  |
+| `link` | `DsLink` |  | Accès intranet. |
+
+- Événements : `toggle`
+- Figma : 1092:528
 
 ### DsNav
-Navigation principale : pastilles en format large, bouton Menu en format étroit.
+Navigation principale : pastilles en format large ; page en cours ou retour en format étroit, où le menu est dans DsRail.
 - Utiliser : Une fois par page, dans le slot nav d’un layout.
 - Éviter : Filtres ou onglets dans une page.
 
@@ -310,9 +324,7 @@ Navigation principale : pastilles en format large, bouton Menu en format étroit
 |---|---|---|---|
 | `links` * | `(DsLink & { shortLabel?: string })[]` |  | `shortLabel` sert à la pastille courante en format étroit. |
 | `current` | `string` |  | `to` de la page en cours. |
-| `back` | `DsLink` |  | Lien de retour, format étroit uniquement (fiche artiste). |
-| `action` | `DsLink` |  | Bouton du menu étroit (intranet). |
-| `social` | `DsSocialLink[]` |  |  |
+| `back` | `DsLink` |  | Lien de retour, format étroit uniquement (fiche artiste). Prend la place de la page en cours. |
 | `label` | `string` | `'Navigation principale'` |  |
 
 - Figma : 1033:1703, 885:275, 885:338
@@ -325,10 +337,23 @@ En-tête de page : titre, précision, chapeau, filet fort.
 | Prop | Type | Défaut | Note |
 |---|---|---|---|
 | `title` * | `string` |  |  |
+| `titleAs` | `'h1' \| 'p'` | `'h1'` | `p` quand le h1 de la page est ailleurs, ex. la fiche ouverte dans le panneau. |
 | `note` | `string` |  | Précision courte : à droite en format large, sous le titre en format étroit. |
 | `lead` | `string` |  | Chapeau. Masqué en format étroit, comme dans la maquette. |
 
 - Figma : 1033:1712, 1033:1715, 1033:2408
+
+### DsPager
+Liens texte vers la fiche précédente, à gauche, et la suivante, à droite. Format étroit uniquement.
+- Utiliser : Dernier élément du panneau d’une fiche affichée seule : DsSplitLayout le place en bas.
+- Éviter : Le format large : la liste reste visible à côté de la fiche. Changer de photo : c’est le rôle de DsMediaViewer.
+
+| Prop | Type | Défaut | Note |
+|---|---|---|---|
+| `previous` * | `DsLink` |  | `label` : nom de la fiche, lu par les lecteurs d'écran. |
+| `next` * | `DsLink` |  |  |
+| `label` | `string` | `'Autres fiches'` | Nom accessible de la navigation. |
+
 
 ### DsPanelContent
 Contenu d’un panneau : titre, puis texte, liste et action empilés.
@@ -338,6 +363,7 @@ Contenu d’un panneau : titre, puis texte, liste et action empilés.
 | Prop | Type | Défaut | Note |
 |---|---|---|---|
 | `title` | `string` |  | Facultatif dans le slot `detail` de DsIndexList : la ligne porte déjà le titre. |
+| `titleAs` | `'h1' \| 'h2'` | `'h2'` | `h1` quand la fiche est une page à part entière. |
 | `belowMedia` | `boolean` |  | Contenu placé sous une photo : titre plus petit, marges réduites. |
 | `hint` | `string` |  | Invitation à défiler, format large uniquement. |
 
@@ -345,15 +371,16 @@ Contenu d’un panneau : titre, puis texte, liste et action empilés.
 - Figma : 1033:1908, 1033:1806
 
 ### DsRail
-Bande de marque : verticale en format large, horizontale en format étroit.
+Bande pétrole : signature verticale en format large, barre « Menu » en format étroit.
 - Utiliser : Une fois par page, dans le slot rail d’un layout.
-- Éviter : Y ajouter de la navigation : elle est dans DsNav.
+- Éviter : L’utiliser sans `menu` sur une page du site : le format étroit n’aurait plus de navigation.
 
 | Prop | Type | Défaut | Note |
 |---|---|---|---|
-| `label` * | `string` |  | Signature affichée le long de la bande. |
+| `label` * | `string` |  | Signature affichée le long de la bande, format large uniquement. |
 | `link` | `DsLink` |  | Accès intranet. |
-| `social` | `DsSocialLink[]` |  | Format large uniquement ; le menu les reprend en format étroit. |
+| `social` | `DsSocialLink[]` |  | Dans la bande en format large, dans le menu en format étroit. |
+| `menu` | `{ links: DsLink[], current?: string, action?: DsLink }` |  | Menu ouvert par la barre, format étroit uniquement. `current` : `to` de la page en cours. |
 
 - Figma : 1033:1781, 885:275
 
@@ -393,9 +420,9 @@ Accueil plein écran : photos, logo, étiquette du curseur.
 
 | Prop | Type | Défaut | Note |
 |---|---|---|---|
-| `slides` * | `(DsMediaItem & { id: string, label: string, light?: boolean })[]` |  | `label` : texte de l'étiquette, ex. « Ensemble Oro ». `light` : photo claire, le logo passe en noir. |
-| `interval` | `number` | `5000` | Défilement automatique en ms. 0 : aucun. |
-| `hint` | `string` | `'Touchez à gauche ou à droite · défilement auto'` | Consigne de défilement, format étroit uniquement. |
+| `slides` * | `(DsMediaItem & { id: string, label: string, light?: boolean })[]` |  | `label` : texte de l'étiquette, ex. « Ensemble Oro ». `light` : photo claire, le logo passe en noir en format large ; il reste blanc en format étroit. |
+| `interval` | `number` | `5000` | Défilement automatique en ms, format large. 0 : aucun. |
+| `narrowInterval` | `number` | `4000` | Défilement automatique en ms, format étroit. 0 : aucun. |
 
 - Modèle : `v-model:index : number`
 - Slots : `rail`, `nav`, `banner`

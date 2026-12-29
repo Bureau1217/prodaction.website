@@ -4,7 +4,6 @@
     "surface": {
       "panel": { "$value": "{color.rose}" },
       "selected": { "$value": "{color.orange}" },
-      "menu": { "$value": "{color.orange}" },
       "tag": { "$value": "{color.orange}" }
     },
     "text": {

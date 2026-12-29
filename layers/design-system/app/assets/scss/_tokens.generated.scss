@@ -5,9 +5,10 @@
   --ds-color-surface-panel: #034f57;
   --ds-color-surface-rail: #034f57;
   --ds-color-surface-selected: #fbd5fd;
-  --ds-color-surface-menu: #fbd5fd;
+  --ds-color-surface-menu: #034f57;
   --ds-color-surface-banner: #034f57;
   --ds-color-surface-tag: #fbd5fd;
+  --ds-color-surface-tag-stage: #ff9619;
   --ds-color-surface-media: #0f0f0f;
   --ds-color-text-primary: #0f0f0f;
   --ds-color-text-muted: #6a6a6a;
@@ -19,14 +20,16 @@
   --ds-color-text-on-rail: #ffffff;
   --ds-color-text-on-rail-marker: #fbd5fd;
   --ds-color-text-on-selected: #034f57;
-  --ds-color-text-on-menu: #034f57;
+  --ds-color-text-on-menu: #ffffff;
   --ds-color-text-on-banner: #ffffff;
   --ds-color-text-on-tag: #034f57;
+  --ds-color-text-on-tag-stage: #034f57;
   --ds-color-text-on-media: #ffffff;
   --ds-color-border-strong: #0f0f0f;
   --ds-color-border-subtle: #dddddd;
   --ds-color-border-brand: #034f57;
   --ds-color-border-on-panel: #ffffff;
+  --ds-color-border-on-menu: #ffffff;
   --ds-color-border-focus: #ff9619;
   --ds-color-border-focus-gap: #0f0f0f;
   --ds-color-action-primary: #034f57;
@@ -92,25 +95,29 @@
   --ds-size-icon-l: 32px;
   --ds-size-target: 44px;
   --ds-size-row: 49px;
+  --ds-size-row-number: 36px;
+  --ds-size-menu-row: 72px;
+  --ds-size-gallery-dot: 8px;
   --ds-size-rail: 46px;
-  --ds-size-rail-bar: 36px;
+  --ds-size-rail-bar: 44px;
   --ds-size-rail-link: 106px;
   --ds-size-field-label: 150px;
   --ds-size-detail-label: 180px;
+  --ds-size-detail-label-narrow: 130px;
   --ds-size-contact-label: 200px;
   --ds-size-button-wide: 280px;
   --ds-size-textarea: 150px;
   --ds-size-logo-footer: 167px;
   --ds-size-logo-stage: 940px;
   --ds-size-measure: 600px;
-  --ds-size-progress: 3px;
   --ds-ratio-panel-media: 697 / 780;
+  --ds-ratio-panel-media-narrow: 390 / 484;
+  --ds-ratio-panel-media-short: 4 / 3;
 }
 
 [data-ds-theme='orange'] {
   --ds-color-surface-panel: #fbd5fd;
   --ds-color-surface-selected: #ff9619;
-  --ds-color-surface-menu: #ff9619;
   --ds-color-surface-tag: #ff9619;
   --ds-color-text-on-panel: #034f57;
   --ds-color-text-on-panel-label: #034f57;

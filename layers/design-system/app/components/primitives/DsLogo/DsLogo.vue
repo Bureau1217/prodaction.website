@@ -28,7 +28,7 @@ withDefaults(defineProps<{
   /** Affiche « Bureau de gestion culturelle ». */
   baseline?: boolean
   label?: string
-}>(), { baseline: true, label: 'prod’action — Bureau de gestion culturelle' })
+}>(), { baseline: true, label: 'prod’action - Bureau de gestion culturelle' })
 </script>
 
 <style lang="scss" scoped>

@@ -39,4 +39,8 @@ defineProps<{
   .v-block-base__title { padding-block-end: var(--ds-space-stack-m); border-block-end: var(--ds-border-width-hairline) solid var(--ds-color-border-subtle); }
   .v-block-base__body { padding: 0; }
 }
+
+/* Transmet au formulaire la hauteur disponible dans la page (Contact, format étroit). */
+.v-block-base--form,
+.v-block-base--form .v-block-base__body { flex: 1 0 auto; display: flex; flex-direction: column; }
 </style>

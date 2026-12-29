@@ -12,21 +12,26 @@
     "icon-l": { "$value": "32px", "$description": "Flèches de la visionneuse" },
     "target": { "$value": "44px", "$description": "Zone tactile minimale" },
     "row": { "$value": "49px", "$description": "Ligne d’index et champ, filet compris" },
+    "row-number": { "$value": "36px", "$description": "Colonne des numéros, format étroit" },
+    "menu-row": { "$value": "72px", "$description": "Entrée du menu plein écran" },
+    "gallery-dot": { "$value": "8px", "$description": "Point de la visionneuse, format étroit" },
     "rail": { "$value": "46px", "$description": "Largeur de la bande verticale", "$extensions": { "figma": "layout/strip" } },
-    "rail-bar": { "$value": "36px", "$description": "Hauteur de la bande horizontale" },
+    "rail-bar": { "$value": "44px", "$description": "Hauteur de la barre du menu, format étroit : zone tactile minimale" },
     "rail-link": { "$value": "106px", "$description": "Case « Intranet » de la bande" },
     "field-label": { "$value": "150px", "$description": "Colonne des libellés de formulaire" },
     "detail-label": { "$value": "180px", "$description": "Colonne des libellés, liste compacte" },
+    "detail-label-narrow": { "$value": "130px", "$description": "Colonne des libellés, liste compacte, format étroit" },
     "contact-label": { "$value": "200px", "$description": "Colonne des libellés, liste ample" },
     "button-wide": { "$value": "280px", "$description": "Bouton d’appel dans un panneau" },
     "textarea": { "$value": "150px", "$description": "Hauteur du champ message" },
     "logo-footer": { "$value": "167px", "$description": "Logo en pied de colonne" },
     "logo-stage": { "$value": "940px", "$description": "Logo de l’accueil" },
-    "measure": { "$value": "600px", "$description": "Largeur de lecture maximale" },
-    "progress": { "$value": "3px", "$description": "Segments de progression de l’accueil" }
+    "measure": { "$value": "600px", "$description": "Largeur de lecture maximale" }
   },
   "ratio": {
     "$type": "number",
-    "panel-media": { "$value": "697 / 780", "$description": "Photo en tête de panneau" }
+    "panel-media": { "$value": "697 / 780", "$description": "Photo en tête de panneau" },
+    "panel-media-narrow": { "$value": "390 / 484", "$description": "Photo en tête de fiche, format étroit" },
+    "panel-media-short": { "$value": "4 / 3", "$description": "Photo d’une fiche, format étroit : hauteur minimale, quand le texte a besoin de place" }
   }
 }

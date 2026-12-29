@@ -1,6 +1,6 @@
 # Figma ↔ code
 
-Fichier `NxvKvdwgTWu8ZDpz5hgvnh`. La page « Export » (section V1, 1033:1699) fait foi pour le format large. Les formats étroits viennent de « Maquette finalisation » (885:82 à 885:439).
+Fichier `NxvKvdwgTWu8ZDpz5hgvnh`. La page « Export » (section V1, 1033:1699) fait foi pour le format large. Les formats étroits viennent de la section « mobile » (1092:800).
 
 ## État du fichier au 28 décembre 2026
 
@@ -27,15 +27,25 @@ Fichier `NxvKvdwgTWu8ZDpz5hgvnh`. La page « Export » (section V1, 1033:1699) f
 |---|---|---|
 | Padding des pastilles | 18 px (large), 16 px (étroit) | 16 px |
 | Padding des boutons | 18, 22 ou 24 px | 16 ou 24 px |
-| Bande et pastille courante, format étroit | rose | pétrole, comme sur « Export », plus récent |
-| Logo de l'accueil, format étroit | rose | blanc, comme sur « Export » |
+| Logo de l'accueil, format étroit | rose | toujours blanc, même si « Photo claire » est coché (choix du client) |
+| Barre du haut, format étroit | rose, signature et pastille « Menu » dessous | pétrole, « Menu » dans la barre, qui glisse vers le bas avec le menu (choix du client) |
+| Retour d'une fiche, format étroit | à gauche, sur la photo | à droite, à la place de la pastille de l'index ; la légende s'arrête avant (choix du client) |
+| Bas d'une fiche, format étroit | non défini | liens « Précédent » et « Suivant » vers les fiches voisines (choix du client) |
+| Formulaire de Contact, format étroit | plus haut que l'écran | tient dans un écran, e-mail et téléphone côte à côte (choix du client) |
+| Tirets | longs | courts, corrigés aussi dans les textes de Kirby (choix du client) |
+| Menu ouvert, format étroit | rose, texte pétrole | pétrole, texte blanc, bouton rose (choix du client) |
+| Icônes de réseaux, menu étroit | orange sur blanc (2,2:1) | pétrole, comme sur « Export » |
+| Texte d'une fiche, format étroit | 23 px, déborde sur les lignes suivantes | 18 px, comme en format large |
+| Champs de Contact, format étroit | quatre champs | tous les champs, dont le consentement |
 | Étiquette du curseur | variable orange, calque rose | rose |
 | Libellés de panneau, thème orange | orange sur rose (1,6:1) | pétrole |
-| Photos d'une fiche, format étroit | points | flèches et compteur |
+| Photos d'une fiche, format étroit | points | points ; toucher à gauche ou à droite, ou glisser |
 | Glyphes → ↓ ▴ ✕ | caractères de police | icônes SVG |
 | Animations | non définies | 150 ms et 800 ms |
 | Déplacement de la bande | non défini | glissement de 800 ms, départ et arrivée progressifs, y compris d'une page à l'autre (View Transitions) |
 | Étiquette du curseur, accueil | « 07 — Ensemble Oro » | nom seul, sans numéro ni tiret (choix du client) |
+| Barre de progression, accueil étroit | en haut, étiquette fixe, consigne « Touchez… » | aucune barre ni consigne ; l'étiquette avance de gauche à droite avec les photos, toutes les 4 s (choix du client) |
+| Logo de l'accueil étroit, hauteur | à 40 % | à égale distance de la barre du haut et de l'étiquette (choix du client) |
 | Changement de photo, accueil | non défini | coupe franche, sans fondu (choix du client) |
 | Logo sur photo claire, accueil | noir (848:83) | noir si « Photo claire » est coché dans le Panel |
 

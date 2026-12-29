@@ -17,8 +17,13 @@ export interface KirbyEntry {
   meta: string
   /** HTML produit par le champ `writer`. */
   text: string
+  /** Titre au-dessus des détails, ex. « Projets en cours ». */
+  details_title: string
   details: { label: string, value: string }[]
   photos: KirbyPhoto[]
+  description: string
+  /** Première photo au format `share`. */
+  share_image: { url: string } | null
 }
 
 /** Coordonnée de la page contact (blueprint pages/contact.yml). */
@@ -43,7 +48,8 @@ export interface KirbyPage {
   blocks: KirbyBlockAny[]
   /** Templates index et contact. */
   note: string
-  /** Template index. */
+  /** Template index. `short_title` : pastille de navigation en format étroit. */
+  short_title: string
   lead: string
   aside: string
   cta_label: string
@@ -59,8 +65,11 @@ export interface KirbyPage {
 
 /** Réglages communs (blueprint site.yml). Un champ non rempli est vide. */
 export interface KirbySite {
-  menu: KirbyPageLink[]
-  intranet_url: string
+  menu: (KirbyPageLink & { short_title: string })[]
+  title: string
+  description: string
+  /** Première photo de l'accueil au format `share`. */
+  share_image: { url: string } | null
   email: string
   instagram_url: string
   linkedin_url: string

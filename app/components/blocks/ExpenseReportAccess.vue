@@ -32,7 +32,7 @@ withDefaults(defineProps<{
   labels?: { title: string, platform: string, accessRequest: string }
 }>(), {
   labels: () => ({
-    title: 'Vous êtes accompagné·e ?',
+    title: 'Vous êtes accompagné·e ?',
     platform: 'Accéder à la plateforme',
     accessRequest: 'Demander un accès',
   }),

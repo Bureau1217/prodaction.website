@@ -16,7 +16,7 @@ const typeName = (token: Token): string => token.path.replace('typography.', '')
 function typeVars(token: Token): string {
   const t = token.value as TypeValue
   const size = t.fluid && t.min ? `clamp(${rem(t.min)}, ${t.fluid}, ${rem(t.size)})` : rem(t.size)
-  return `.g-ds-${typeName(token)} {
+  return `{
   font: ${ref(`font-weight.${t.weight}`)} ${size} / ${t.line} ${ref(`font-family.${t.family}`)};
   letter-spacing: ${t.tracking ? `${t.tracking}em` : 'normal'};
   text-transform: ${t.case ?? 'none'};
@@ -31,7 +31,8 @@ export function outputs(): Record<string, string> {
   const list = (values: string[]): string => values.map(value => `  '${value}',`).join('\n')
   return {
     'app/assets/scss/_tokens.generated.scss': `// ${HEADER}\n\n:root {\n${[...semantic, ...component].map(line).join('\n')}\n}\n\n[data-ds-theme='orange'] {\n${themeOrange.map(line).join('\n')}\n}\n`,
-    'app/assets/scss/_typography.generated.scss': `// ${HEADER}\n\n${typography.map(typeVars).join('\n\n')}\n`,
+    'app/assets/scss/_typography.generated.scss': `// ${HEADER}\n\n${typography.map(token => `.g-ds-${typeName(token)} ${typeVars(token)}`).join('\n\n')}\n`,
+    'app/assets/scss/_type.generated.scss': `// ${HEADER}\n// Uniquement pour un style de texte qui change avec le format. Sinon : DsText ou une classe g-ds-*.\n\n${typography.map(token => `@mixin ${typeName(token)} ${typeVars(token)}`).join('\n\n')}\n`,
     'app/assets/scss/_breakpoints.generated.scss': `// ${HEADER}\n\n${breakpoints.map(token => `// ${token.description}\n$ds-${token.path.replaceAll('.', '-')}: ${token.value};`).join('\n')}\n`,
     'app/design-system/tokens.generated.ts': `// ${HEADER}\n\n/** Styles de texte, acceptés par \`<DsText variant>\`. */\nexport const DS_TEXT_VARIANTS = [\n${list(typeNames)}\n] as const\nexport type DsTextVariant = (typeof DS_TEXT_VARIANTS)[number]\n\nexport interface DsTokenDoc { name: string; value: string; alias: string; description: string }\n\n/** Tokens autorisés dans les composants (niveaux 2 et 3). */\nexport const DS_TOKENS: readonly DsTokenDoc[] = [\n${[...semantic, ...component].map(token => `  { name: '${cssName(token.path)}', value: ${JSON.stringify(cssValue(token))}, alias: '${/^\{(.+)\}$/.exec(String(token.value))?.[1] ?? ''}', description: ${JSON.stringify(token.description)} },`).join('\n')}\n]\n`,
     'docs/tokens.md': `<!-- ${HEADER} -->\n# Tokens utilisables\n\n${table(names)}\n\n## Styles de texte\n\nClasse \`g-ds-{nom}\` ou \`<DsText variant="{nom}">\`.\n\n| Nom | Taille | Usage | Figma |\n|---|---|---|---|\n${typography.map(token => { const t = token.value as TypeValue; return `| \`${typeName(token)}\` | ${t.min ? `${t.min}–` : ''}${t.size}px / ${t.line} | ${token.description} | ${token.figma ?? '—'} |` }).join('\n')}\n`,

@@ -340,7 +340,7 @@
           "name": "label",
           "type": "string",
           "required": false,
-          "default": "'prod’action — Bureau de gestion culturelle'"
+          "default": "'prod’action - Bureau de gestion culturelle'"
         }
       ],
       "models": [],
@@ -761,7 +761,8 @@
       "tier": "pattern",
       "summary": "Conteneur de champs avec bouton d’envoi et message de résultat.",
       "use": [
-        "Obligatoire autour des champs : il fournit le conteneur ds-form qui les met en colonnes."
+        "Obligatoire autour des champs : il fournit le conteneur ds-form qui les met en colonnes.",
+        "Deux champs courts côte à côte en format étroit : les entourer de `<div class=\"v-ds-form__pair\">`."
       ],
       "avoid": [
         "Y écrire la logique d’envoi : elle va dans un composable du projet."
@@ -891,13 +892,13 @@
       "tier": "pattern",
       "summary": "Menu plein écran du format étroit.",
       "use": [
-        "Rendu par DsNav ; pas d’usage direct."
+        "Rendu par DsRail ; pas d’usage direct."
       ],
       "avoid": [
         "Toute autre fenêtre modale."
       ],
       "figma": [
-        "885:207"
+        "1092:527"
       ],
       "path": "app/components/patterns/DsMenu/DsMenu.vue",
       "props": [
@@ -917,6 +918,12 @@
           "required": false
         },
         {
+          "name": "link",
+          "type": "DsLink",
+          "required": false,
+          "description": "Accès intranet, repris dans la barre."
+        },
+        {
           "name": "social",
           "type": "DsSocialLink[]",
           "required": false
@@ -931,14 +938,50 @@
         "DsButton",
         "DsIcon",
         "DsLogo",
-        "DsPill",
+        "DsMenuBar",
         "DsSocialLinks"
+      ]
+    },
+    {
+      "name": "DsMenuBar",
+      "tier": "pattern",
+      "summary": "Barre du format étroit : ouvre ou ferme le menu, et porte l’accès intranet.",
+      "use": [
+        "Rendue par DsRail en haut de page et par DsMenu sous la liste ; pas d’usage direct."
+      ],
+      "avoid": [
+        "Le format large : la bande verticale de DsRail la remplace."
+      ],
+      "figma": [
+        "1092:528"
+      ],
+      "path": "app/components/patterns/DsMenuBar/DsMenuBar.vue",
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "link",
+          "type": "DsLink",
+          "required": false,
+          "description": "Accès intranet."
+        }
+      ],
+      "models": [],
+      "slots": [],
+      "emits": [
+        "toggle"
+      ],
+      "dependsOn": [
+        "DsIcon"
       ]
     },
     {
       "name": "DsNav",
       "tier": "pattern",
-      "summary": "Navigation principale : pastilles en format large, bouton Menu en format étroit.",
+      "summary": "Navigation principale : pastilles en format large ; page en cours ou retour en format étroit, où le menu est dans DsRail.",
       "use": [
         "Une fois par page, dans le slot nav d’un layout."
       ],
@@ -968,18 +1011,7 @@
           "name": "back",
           "type": "DsLink",
           "required": false,
-          "description": "Lien de retour, format étroit uniquement (fiche artiste)."
-        },
-        {
-          "name": "action",
-          "type": "DsLink",
-          "required": false,
-          "description": "Bouton du menu étroit (intranet)."
-        },
-        {
-          "name": "social",
-          "type": "DsSocialLink[]",
-          "required": false
+          "description": "Lien de retour, format étroit uniquement (fiche artiste). Prend la place de la page en cours."
         },
         {
           "name": "label",
@@ -993,7 +1025,6 @@
       "emits": [],
       "dependsOn": [
         "DsIcon",
-        "DsMenu",
         "DsPill"
       ]
     },
@@ -1020,6 +1051,13 @@
           "required": true
         },
         {
+          "name": "titleAs",
+          "type": "'h1' | 'p'",
+          "required": false,
+          "default": "'h1'",
+          "description": "`p` quand le h1 de la page est ailleurs, ex. la fiche ouverte dans le panneau."
+        },
+        {
           "name": "note",
           "type": "string",
           "required": false,
@@ -1037,6 +1075,46 @@
       "emits": [],
       "dependsOn": [
         "DsText"
+      ]
+    },
+    {
+      "name": "DsPager",
+      "tier": "pattern",
+      "summary": "Liens texte vers la fiche précédente, à gauche, et la suivante, à droite. Format étroit uniquement.",
+      "use": [
+        "Dernier élément du panneau d’une fiche affichée seule : DsSplitLayout le place en bas."
+      ],
+      "avoid": [
+        "Le format large : la liste reste visible à côté de la fiche.",
+        "Changer de photo : c’est le rôle de DsMediaViewer."
+      ],
+      "figma": [],
+      "path": "app/components/patterns/DsPager/DsPager.vue",
+      "props": [
+        {
+          "name": "previous",
+          "type": "DsLink",
+          "required": true,
+          "description": "`label` : nom de la fiche, lu par les lecteurs d'écran."
+        },
+        {
+          "name": "next",
+          "type": "DsLink",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "default": "'Autres fiches'",
+          "description": "Nom accessible de la navigation."
+        }
+      ],
+      "models": [],
+      "slots": [],
+      "emits": [],
+      "dependsOn": [
+        "DsIcon"
       ]
     },
     {
@@ -1060,6 +1138,13 @@
           "type": "string",
           "required": false,
           "description": "Facultatif dans le slot `detail` de DsIndexList : la ligne porte déjà le titre."
+        },
+        {
+          "name": "titleAs",
+          "type": "'h1' | 'h2'",
+          "required": false,
+          "default": "'h2'",
+          "description": "`h1` quand la fiche est une page à part entière."
         },
         {
           "name": "belowMedia",
@@ -1087,12 +1172,12 @@
     {
       "name": "DsRail",
       "tier": "pattern",
-      "summary": "Bande de marque : verticale en format large, horizontale en format étroit.",
+      "summary": "Bande pétrole : signature verticale en format large, barre « Menu » en format étroit.",
       "use": [
         "Une fois par page, dans le slot rail d’un layout."
       ],
       "avoid": [
-        "Y ajouter de la navigation : elle est dans DsNav."
+        "L’utiliser sans `menu` sur une page du site : le format étroit n’aurait plus de navigation."
       ],
       "figma": [
         "1033:1781",
@@ -1104,7 +1189,7 @@
           "name": "label",
           "type": "string",
           "required": true,
-          "description": "Signature affichée le long de la bande."
+          "description": "Signature affichée le long de la bande, format large uniquement."
         },
         {
           "name": "link",
@@ -1116,7 +1201,13 @@
           "name": "social",
           "type": "DsSocialLink[]",
           "required": false,
-          "description": "Format large uniquement ; le menu les reprend en format étroit."
+          "description": "Dans la bande en format large, dans le menu en format étroit."
+        },
+        {
+          "name": "menu",
+          "type": "{ links: DsLink[], current?: string, action?: DsLink }",
+          "required": false,
+          "description": "Menu ouvert par la barre, format étroit uniquement. `current` : `to` de la page en cours."
         }
       ],
       "models": [],
@@ -1124,6 +1215,8 @@
       "emits": [],
       "dependsOn": [
         "DsIcon",
+        "DsMenu",
+        "DsMenuBar",
         "DsSocialLinks"
       ]
     },
@@ -1241,21 +1334,21 @@
           "name": "slides",
           "type": "(DsMediaItem & { id: string, label: string, light?: boolean })[]",
           "required": true,
-          "description": "`label` : texte de l'étiquette, ex. « Ensemble Oro ». `light` : photo claire, le logo passe en noir."
+          "description": "`label` : texte de l'étiquette, ex. « Ensemble Oro ». `light` : photo claire, le logo passe en noir en format large ; il reste blanc en format étroit."
         },
         {
           "name": "interval",
           "type": "number",
           "required": false,
           "default": "5000",
-          "description": "Défilement automatique en ms. 0 : aucun."
+          "description": "Défilement automatique en ms, format large. 0 : aucun."
         },
         {
-          "name": "hint",
-          "type": "string",
+          "name": "narrowInterval",
+          "type": "number",
           "required": false,
-          "default": "'Touchez à gauche ou à droite · défilement auto'",
-          "description": "Consigne de défilement, format étroit uniquement."
+          "default": "4000",
+          "description": "Défilement automatique en ms, format étroit. 0 : aucun."
         }
       ],
       "models": [
@@ -1270,8 +1363,7 @@
       "dependsOn": [
         "DsCursorTag",
         "DsLogo",
-        "DsTag",
-        "DsText"
+        "DsTag"
       ]
     }
   ]

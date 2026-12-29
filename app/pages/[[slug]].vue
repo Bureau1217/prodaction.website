@@ -25,6 +25,8 @@
 </template>
 
 <script lang="ts" setup>
+import { KIRBY_ERROR_SLUG, KIRBY_HOME_SLUG } from '#shared/utils/kirby-slugs'
+
 // `/services/diffusion` ouvre la fiche « diffusion » dans la page « services » : même page,
 // même clé, donc le panneau s'ouvre sans recharger l'index.
 definePageMeta({
@@ -37,10 +39,7 @@ definePageMeta({
 
 const route = useRoute()
 
-/** Slug de la page d'accueil Kirby, affichée sur `/`. */
-const HOME_SLUG = 'home'
-
-const slug = computed<string>(() => String(('slug' in route.params && route.params.slug) || HOME_SLUG))
+const slug = computed<string>(() => String(('slug' in route.params && route.params.slug) || KIRBY_HOME_SLUG))
 
 /** Fiche ouverte dans une page à index, vide si aucune. */
 const entrySlug = computed<string>(() => 'entry' in route.params ? String(route.params.entry ?? '') : '')
@@ -61,16 +60,29 @@ if (error.value || !page.value || slug.value === KIRBY_ERROR_SLUG || isUnknownEn
   })
 }
 
-useSeoMeta({
-    title: () => page.value?.title,
-    ogTitle: () => page.value?.title,
-    description: () => page.value?.description || undefined,
-    ogDescription: () => page.value?.description || undefined,
-    robots: 'index, follow',
+// `/home` et `/` montrent la même page : une seule adresse.
+if (route.path.replace(/\/+$/, '') === `/${KIRBY_HOME_SLUG}`) await navigateTo('/', { redirectCode: 301 })
+
+/** Fiche ouverte : elle a sa propre adresse, donc son propre titre et sa propre description. */
+const entry = computed(() => page.value?.entries.find(item => item.slug === entrySlug.value))
+
+await usePageSeo(() => {
+  const current = page.value
+  if (entry.value) {
+    return {
+      title: entry.value.title,
+      // Fiche sans texte : nom et méta, complétés par la description de la page.
+      description: metaDescription(
+        entry.value.description,
+        entry.value.text,
+        `${[entry.value.title, entry.value.meta].filter(hasText).join(', ')}. ${current?.description ?? ''}`,
+      ),
+      image: entry.value.share_image?.url,
+    }
+  }
+  return {
+    title: slug.value === KIRBY_HOME_SLUG ? undefined : current?.title,
+    description: metaDescription(current?.description, current?.lead),
+  }
 })
 </script>
-
-<style lang="scss" scoped>
-.v-index {
-}
-</style>

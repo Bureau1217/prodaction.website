@@ -15,7 +15,7 @@
         @click="select(item)"
       >
         <span
-          class="v-ds-index-list__number g-ds-label"
+          class="v-ds-index-list__number g-ds-meta"
           aria-hidden="true"
         >{{ String(index + 1).padStart(2, '0') }}</span>
         <span class="v-ds-index-list__title g-ds-row">{{ item.title }}</span>
@@ -89,7 +89,7 @@ function select(item: DsIndexItem): void {
 
 .v-ds-index-list__row {
   display: grid;
-  grid-template: 'number title icon' auto 'number meta icon' auto / var(--ds-size-icon-l) minmax(0, 1fr) auto;
+  grid-template: 'number title icon' auto 'number meta icon' auto / var(--ds-size-row-number) minmax(0, 1fr) auto;
   gap: var(--ds-space-stack-xs) 0;
   width: 100%;
   min-height: var(--ds-size-row);
@@ -108,12 +108,13 @@ function select(item: DsIndexItem): void {
 .v-ds-index-list__number { grid-area: number; padding-block-start: var(--ds-space-stack-xs); color: var(--ds-color-text-subtle); }
 .v-ds-index-list__title { grid-area: title; }
 .v-ds-index-list__meta { grid-area: meta; color: var(--ds-color-text-muted); }
-.v-ds-index-list__icon { grid-area: icon; align-self: center; }
+.v-ds-index-list__icon { grid-area: icon; margin-block-start: var(--ds-space-stack-s); }
 
 .v-ds-index-list__row--static { cursor: auto; }
 
 .v-ds-index-list__row--selected {
   background: var(--ds-color-surface-selected);
+  color: var(--ds-color-text-on-selected);
 
   .v-ds-index-list__number,
   .v-ds-index-list__meta { color: inherit; }
@@ -133,6 +134,7 @@ function select(item: DsIndexItem): void {
 
 @container ds-shell (min-width: #{$ds-breakpoint-shell}) {
   .v-ds-index-list__row { display: flex; align-items: baseline; gap: var(--ds-space-inline-l); }
+  .v-ds-index-list__row--selected { color: var(--ds-color-text-primary); }
   .v-ds-index-list__title { flex: 1; }
   .v-ds-index-list__number,
   .v-ds-index-list__icon,

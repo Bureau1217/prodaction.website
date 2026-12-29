@@ -3,13 +3,13 @@
     class="v-ds-cookie-banner"
     aria-label="Cookies"
   >
-    <p class="v-ds-cookie-banner__text g-ds-body">{{ text }}</p>
+    <p class="v-ds-cookie-banner__text">{{ text }}</p>
     <div class="v-ds-cookie-banner__actions">
       <DsButton
         variant="neutral"
         size="m"
         @click="emit('accept')"
-      >Tout accepter</DsButton>
+      ><span class="v-ds-cookie-banner__wide">Tout accepter</span><span class="v-ds-cookie-banner__narrow">Accepter</span></DsButton>
       <DsButton
         variant="neutral"
         size="m"
@@ -19,7 +19,7 @@
         variant="neutral"
         size="m"
         @click="emit('refuse')"
-      >Tout refuser</DsButton>
+      ><span class="v-ds-cookie-banner__wide">Tout refuser</span><span class="v-ds-cookie-banner__narrow">Refuser</span></DsButton>
     </div>
   </section>
 </template>
@@ -39,6 +39,7 @@ const emit = defineEmits<{
 
 <style lang="scss" scoped>
 @use '../../../assets/scss/breakpoints.generated' as *;
+@use '../../../assets/scss/type.generated' as type;
 
 .v-ds-cookie-banner {
   display: grid;
@@ -49,13 +50,15 @@ const emit = defineEmits<{
   color: var(--ds-color-text-on-banner);
 }
 
+.v-ds-cookie-banner__text { @include type.button-plain; }
+.v-ds-cookie-banner__wide { display: none; }
+
 .v-ds-cookie-banner__actions {
   display: flex;
-  flex-wrap: wrap;
   gap: var(--ds-space-inline-xs);
 
-  /* Les trois choix restent sur une ligne : aucun n'est relégué. */
-  :deep(.v-ds-button) { flex: 1 0 auto; justify-content: center; padding-inline: var(--ds-space-inset-s); }
+  /* Trois choix de même largeur, sur une ligne : aucun n'est relégué. */
+  :deep(.v-ds-button) { flex: 1 1 0; justify-content: center; padding-inline: var(--ds-space-inset-s); }
 }
 
 @container ds-shell (min-width: #{$ds-breakpoint-shell}) {
@@ -67,6 +70,9 @@ const emit = defineEmits<{
     border-radius: var(--ds-radius-control);
   }
 
-  .v-ds-cookie-banner__actions :deep(.v-ds-button) { padding-inline: var(--ds-space-inset-l); }
+  .v-ds-cookie-banner__text { @include type.body; }
+  .v-ds-cookie-banner__wide { display: inline; }
+  .v-ds-cookie-banner__narrow { display: none; }
+  .v-ds-cookie-banner__actions :deep(.v-ds-button) { flex: none; padding-inline: var(--ds-space-inset-l); }
 }
 </style>

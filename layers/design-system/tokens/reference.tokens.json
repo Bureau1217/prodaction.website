@@ -48,7 +48,7 @@
   },
   "font-family": {
     "$type": "fontFamily",
-    "display": { "$value": "'Euclid Flex Ecal', 'Work Sans', system-ui, sans-serif", "$description": "Titres de page uniquement. Police sous licence, non fournie : voir assets/scss/_fonts.scss." },
+    "display": { "$value": "'Euclid Flex Ecal', 'Work Sans', system-ui, sans-serif", "$description": "Titres de page uniquement. Police sous licence : voir assets/scss/_fonts.scss." },
     "text": { "$value": "'Work Sans', system-ui, sans-serif", "$description": "Tout le reste" }
   },
   "font-weight": {

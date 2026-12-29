@@ -18,6 +18,7 @@ const props = defineProps<{
 }>()
 
 const consent = useCookieConsent()
+await useOrganizationSchema()
 
 const slides = computed(() => props.page.slides.flatMap((slide, index) => slide.photo
   ? [{

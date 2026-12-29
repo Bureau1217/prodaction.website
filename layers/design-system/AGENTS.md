@@ -21,6 +21,7 @@ Ces consignes complètent le `CLAUDE.md` du projet. En cas de doute, le `CLAUDE.
 | Contenu du panneau | `DsPanelContent` |
 | Libellé / valeur | `DsDetailList` |
 | Photos d'un panneau | `DsMediaViewer` |
+| Fiche précédente / suivante, format étroit | `DsPager` |
 | Orienter vers l'intranet | `DsCallout` |
 | Formulaire | `DsForm` + `DsTextField`, `DsSelect`, `DsFileField`, `DsCheckbox` |
 | Action | `DsButton` |

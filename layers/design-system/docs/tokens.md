@@ -7,11 +7,12 @@
 |---|---|---|---|---|
 | `--ds-color-surface-page` | #ffffff |  | Fond des pages et des champs | bg/page |
 | `--ds-color-surface-panel` | #034f57 | #fbd5fd | Panneau de détail | bg/panel |
-| `--ds-color-surface-rail` | #034f57 |  | Bande verticale (large) ou horizontale (étroit) | — |
+| `--ds-color-surface-rail` | #034f57 |  | Bande verticale (large), barre du menu (étroit) | — |
 | `--ds-color-surface-selected` | #fbd5fd | #ff9619 | Ligne active, option survolée, champ ouvert | accent |
-| `--ds-color-surface-menu` | #fbd5fd | #ff9619 | Menu plein écran (étroit) | — |
+| `--ds-color-surface-menu` | #034f57 |  | Menu plein écran (étroit) | — |
 | `--ds-color-surface-banner` | #034f57 |  | Bandeau cookies, fond de chargement | — |
 | `--ds-color-surface-tag` | #fbd5fd | #ff9619 | Étiquette du curseur | cursor-tag |
+| `--ds-color-surface-tag-stage` | #ff9619 |  | Étiquette posée sur la photo d’accueil, format étroit | cursor-tag |
 | `--ds-color-surface-media` | #0f0f0f |  | Fond sous une image pendant son chargement | — |
 
 ## color.text
@@ -28,9 +29,10 @@
 | `--ds-color-text-on-rail` | #ffffff |  | Texte sur surface.rail | — |
 | `--ds-color-text-on-rail-marker` | #fbd5fd | #ff9619 | Point « Intranet » sur surface.rail | — |
 | `--ds-color-text-on-selected` | #034f57 |  | Texte sur surface.selected | text/on-accent |
-| `--ds-color-text-on-menu` | #034f57 |  | Texte sur surface.menu | — |
+| `--ds-color-text-on-menu` | #ffffff |  | Texte sur surface.menu | — |
 | `--ds-color-text-on-banner` | #ffffff |  | Texte sur surface.banner | — |
 | `--ds-color-text-on-tag` | #034f57 |  | Texte sur surface.tag | — |
+| `--ds-color-text-on-tag-stage` | #034f57 |  | Texte sur surface.tag-stage | — |
 | `--ds-color-text-on-media` | #ffffff |  | Légende et logo sur une photo | — |
 
 ## color.border
@@ -41,6 +43,7 @@
 | `--ds-color-border-subtle` | #dddddd |  | Filet entre deux lignes | border/subtle |
 | `--ds-color-border-brand` | #034f57 |  | Contour d’un bouton secondaire | — |
 | `--ds-color-border-on-panel` | #ffffff | #034f57 | Filet sur surface.panel | — |
+| `--ds-color-border-on-menu` | #ffffff |  | Filet sur surface.menu | — |
 | `--ds-color-border-focus` | #ff9619 | #ffffff | Anneau de focus clavier (cœur) | — |
 | `--ds-color-border-focus-gap` | #0f0f0f |  | Anneau de focus clavier (contour, garantit le contraste sur tout fond) | — |
 
@@ -171,24 +174,29 @@
 | `--ds-size-icon-l` | 32px |  | Flèches de la visionneuse | — |
 | `--ds-size-target` | 44px |  | Zone tactile minimale | — |
 | `--ds-size-row` | 49px |  | Ligne d’index et champ, filet compris | — |
+| `--ds-size-row-number` | 36px |  | Colonne des numéros, format étroit | — |
+| `--ds-size-menu-row` | 72px |  | Entrée du menu plein écran | — |
+| `--ds-size-gallery-dot` | 8px |  | Point de la visionneuse, format étroit | — |
 | `--ds-size-rail` | 46px |  | Largeur de la bande verticale | layout/strip |
-| `--ds-size-rail-bar` | 36px |  | Hauteur de la bande horizontale | — |
+| `--ds-size-rail-bar` | 44px |  | Hauteur de la barre du menu, format étroit : zone tactile minimale | — |
 | `--ds-size-rail-link` | 106px |  | Case « Intranet » de la bande | — |
 | `--ds-size-field-label` | 150px |  | Colonne des libellés de formulaire | — |
 | `--ds-size-detail-label` | 180px |  | Colonne des libellés, liste compacte | — |
+| `--ds-size-detail-label-narrow` | 130px |  | Colonne des libellés, liste compacte, format étroit | — |
 | `--ds-size-contact-label` | 200px |  | Colonne des libellés, liste ample | — |
 | `--ds-size-button-wide` | 280px |  | Bouton d’appel dans un panneau | — |
 | `--ds-size-textarea` | 150px |  | Hauteur du champ message | — |
 | `--ds-size-logo-footer` | 167px |  | Logo en pied de colonne | — |
 | `--ds-size-logo-stage` | 940px |  | Logo de l’accueil | — |
 | `--ds-size-measure` | 600px |  | Largeur de lecture maximale | — |
-| `--ds-size-progress` | 3px |  | Segments de progression de l’accueil | — |
 
 ## ratio
 
 | Variable | Valeur | Thème orange | Usage | Figma |
 |---|---|---|---|---|
 | `--ds-ratio-panel-media` | 697 / 780 |  | Photo en tête de panneau | — |
+| `--ds-ratio-panel-media-narrow` | 390 / 484 |  | Photo en tête de fiche, format étroit | — |
+| `--ds-ratio-panel-media-short` | 4 / 3 |  | Photo d’une fiche, format étroit : hauteur minimale, quand le texte a besoin de place | — |
 
 ## Styles de texte
 

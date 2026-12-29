@@ -4,8 +4,6 @@
     :links="menu"
     :current="current"
     :back="back"
-    :action="intranet && { ...intranet, label: 'Espace artistes · Intranet' }"
-    :social="social"
   />
 </template>
 
@@ -19,5 +17,5 @@ defineProps<{
   back?: DsLink
 }>()
 
-const { menu, intranet, social } = await useSiteLinks()
+const { menu } = await useSiteLinks()
 </script>

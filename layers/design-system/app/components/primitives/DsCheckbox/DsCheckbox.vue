@@ -25,8 +25,8 @@ const model = defineModel<boolean>({ default: false })
   display: flex;
   align-items: center;
   gap: var(--ds-space-inline-l);
-  min-height: var(--ds-size-row);
-  padding: var(--ds-space-inset-m) var(--ds-space-gutter-page);
+  min-height: var(--ds-size-control-l);
+  padding: var(--ds-space-inset-s) var(--ds-space-gutter-page);
   border-block-end: var(--ds-border-width-hairline) solid var(--ds-color-border-subtle);
   background: var(--ds-color-surface-page);
   color: var(--ds-color-text-primary);

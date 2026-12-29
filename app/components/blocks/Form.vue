@@ -21,21 +21,23 @@
         autocomplete="organization"
         placeholder="Compagnie, collectif, association…"
       />
-      <DsTextField
-        label="E-mail"
-        name="email"
-        type="email"
-        autocomplete="email"
-        placeholder="nom@exemple.ch"
-        required
-      />
-      <DsTextField
-        label="Téléphone"
-        name="phone"
-        type="tel"
-        autocomplete="tel"
-        placeholder="Optionnel"
-      />
+      <div class="v-ds-form__pair">
+        <DsTextField
+          label="E-mail"
+          name="email"
+          type="email"
+          autocomplete="email"
+          placeholder="nom@exemple.ch"
+          required
+        />
+        <DsTextField
+          label="Téléphone"
+          name="phone"
+          type="tel"
+          autocomplete="tel"
+          placeholder="Optionnel"
+        />
+      </div>
       <DsSelect
         v-model="type"
         label="Type de demande"
@@ -48,7 +50,7 @@
       <DsTextField
         label="Message"
         name="message"
-        placeholder="Quelques mots sur votre projet : calendrier, budget estimé, besoins…"
+        placeholder="Quelques mots sur votre projet : calendrier, budget estimé, besoins…"
         multiline
       />
       <DsFileField
@@ -56,7 +58,7 @@
         label="Pièce jointe"
         name="file"
         accept=".pdf"
-        placeholder="Ajouter un dossier (PDF, 10 Mo max.)"
+        placeholder="Ajouter un dossier (PDF, 10 Mo max.)"
         :error="errors.file"
       />
       <DsCheckbox

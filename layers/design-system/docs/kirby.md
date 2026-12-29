@@ -18,12 +18,16 @@ Les blocks du projet (`app/components/blocks/*.vue`) sont des adaptateurs : ils 
 | `index` | `EntryIndex.vue` | `note`, `lead`, `aside`, bouton, fiches enfants (`entry`) |
 | `contact` | `Contact.vue` | formulaire, `contacts`, encart intranet |
 | autre | `Blocks.vue` | blocks |
+| aucun | `app/pages/intranet.vue` | page d'attente, hors Kirby, non référencée |
 | `error` | `app/error.vue`, vrai code 404 | premier block texte |
 
 - Une fiche a son URL : `/services/diffusion`. Seules les fiches et pages publiées (« Public ») sont affichées.
-- Le menu est la liste des pages publiées, dans l'ordre du Panel (`useKirbySite`).
-- Images : formats `panel` et `stage`, déclarés dans `site/config/config.php`. KQL refuse toute autre taille.
-- Ajouter un champ : blueprint, puis `PAGE_SELECT` (`useKirbyPage.ts`), puis `KirbyPage` (`shared/types/kirby-page.ts`).
+- Le menu est la liste des pages publiées, dans l'ordre du Panel (`useKirbySite`), L'accueil y figure en format étroit seulement ; en format large, le logo y mène.
+- L'arborescence est fixe : le Panel ne permet ni d'ajouter ni de supprimer une page, seulement des fiches. La page d'erreur n'y est pas visible.
+- Typographie française (espaces fines et insécables, mots orphelins) : appliquée à la réception des données par `kirbyTexts` (`app/utils/kirby.ts`).
+- Référencement : `usePageSeo`. Adresse publique à renseigner dans `NUXT_PUBLIC_SITE_URL`.
+- Images : formats `panel`, `stage` et `share`, déclarés dans `site/config/config.php`. KQL refuse toute autre taille.
+- Ajouter un champ : blueprint, puis `PAGE_SELECT` (`server/utils/kirby-queries.ts`), puis `KirbyPage` (`shared/types/kirby-page.ts`).
 
 Reste à faire : route serveur `/api/contact`.
 

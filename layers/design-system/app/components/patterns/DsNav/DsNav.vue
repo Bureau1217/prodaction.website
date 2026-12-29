@@ -1,6 +1,7 @@
 <template>
   <nav
     class="v-ds-nav"
+    :class="{ 'v-ds-nav--empty': !back && !currentLink }"
     :aria-label="label"
   >
     <ul class="v-ds-nav__wide">
@@ -18,47 +19,32 @@
     <div class="v-ds-nav__narrow">
       <DsPill
         v-if="back"
-        class="v-ds-nav__back"
+        class="v-ds-nav__current"
         :to="back.to"
       ><DsIcon name="arrow-left" />{{ back.label }}</DsPill>
       <DsPill
-        aria-haspopup="dialog"
-        @click="menuOpen = true"
-      >Menu</DsPill>
-      <DsPill
         v-if="currentLink && !back"
+        class="v-ds-nav__current"
         :to="currentLink.to"
         current
-      >{{ currentLink.shortLabel ?? currentLink.label }}</DsPill>
+      ><DsIcon name="dot" />{{ currentLink.shortLabel ?? currentLink.label }}</DsPill>
     </div>
-
-    <DsMenu
-      v-model:open="menuOpen"
-      :links="links"
-      :current="current"
-      :action="action"
-      :social="social"
-    />
   </nav>
 </template>
 
 <script lang="ts" setup>
-import type { DsLink, DsSocialLink } from '../../../types/ds'
+import type { DsLink } from '../../../types/ds'
 
 const props = withDefaults(defineProps<{
   /** `shortLabel` sert à la pastille courante en format étroit. */
   links: (DsLink & { shortLabel?: string })[]
   /** `to` de la page en cours. */
   current?: string
-  /** Lien de retour, format étroit uniquement (fiche artiste). */
+  /** Lien de retour, format étroit uniquement (fiche artiste). Prend la place de la page en cours. */
   back?: DsLink
-  /** Bouton du menu étroit (intranet). */
-  action?: DsLink
-  social?: DsSocialLink[]
   label?: string
 }>(), { label: 'Navigation principale' })
 
-const menuOpen = ref(false)
 const currentLink = computed(() => props.links.find(link => link.to === props.current))
 </script>
 
@@ -67,9 +53,17 @@ const currentLink = computed(() => props.links.find(link => link.to === props.cu
 
 .v-ds-nav { padding: var(--ds-space-gutter-screen) var(--ds-space-gutter-screen) var(--ds-space-inset-xs); }
 .v-ds-nav__wide { display: none; flex-wrap: wrap; gap: var(--ds-space-inline-s); list-style: none; }
-.v-ds-nav__narrow { display: flex; justify-content: space-between; }
+/* Format étroit : le menu est dans DsRail ; ici, la page en cours ou le retour. */
+.v-ds-nav--empty { display: none; }
+
+.v-ds-nav__narrow {
+  display: flex;
+
+  .v-ds-nav__current { margin-inline-start: auto; background: var(--ds-color-surface-selected); color: var(--ds-color-text-primary); }
+}
 
 @container ds-shell (min-width: #{$ds-breakpoint-shell}) {
+  .v-ds-nav--empty { display: block; }
   .v-ds-nav__wide { display: flex; }
   .v-ds-nav__narrow { display: none; }
 }

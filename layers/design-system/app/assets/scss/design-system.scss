@@ -13,6 +13,12 @@
   padding: 0;
 }
 
+// Coupes de ligne : titres équilibrés, pas de mot seul en fin de paragraphe.
+// Complète la typographie française, appliquée aux textes par le projet.
+:where(.g-ds-title-page, .g-ds-title-panel, .g-ds-title-item, .g-ds-row, .g-ds-meta) { text-wrap: balance; }
+:where(.g-ds-body, .g-ds-lead, .g-ds-title-detail) { text-wrap: pretty; }
+:where(.g-ds-body, .g-ds-lead) :where(p, li) { orphans: 2; widows: 2; }
+
 // Anneau de focus unique : lisible sur blanc, pétrole, rose et photo.
 [class*='v-ds-']:focus-visible {
   outline: var(--ds-border-width-focus) solid var(--ds-color-border-focus);
@@ -24,6 +30,7 @@
 // Le reste de la page change en coupe franche.
 @keyframes ds-panel-in { from { transform: translateX(100%); } }
 @keyframes ds-panel-out { to { transform: translateX(100%); } }
+@keyframes ds-menu-out { to { transform: translateY(-100%); } }
 
 ::view-transition-group(*) { animation-duration: var(--ds-motion-layout-duration); animation-timing-function: var(--ds-motion-layout-easing); }
 ::view-transition-old(root) { display: none; }
@@ -34,6 +41,8 @@
 ::view-transition-new(ds-panel) { animation: none; }
 ::view-transition-new(ds-panel):only-child { animation: ds-panel-in var(--ds-motion-layout) both; }
 ::view-transition-old(ds-panel):only-child { display: block; animation: ds-panel-out var(--ds-motion-layout) both; }
+// Format étroit : le menu remonte avec sa barre et découvre la nouvelle page.
+::view-transition-old(ds-menu):only-child { animation: ds-menu-out var(--ds-motion-layout) both; }
 ::view-transition-group(ds-rail) { z-index: 1; }
 
 @media (prefers-reduced-motion: reduce) {

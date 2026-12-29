@@ -65,13 +65,14 @@ const PAIRS: [text: string, surface: string, minimum: number][] = [
   ['text.placeholder', 'surface.page', 4.5], ['text.on-panel', 'surface.panel', 4.5], ['text.on-panel-label', 'surface.panel', 4.5],
   ['text.on-rail', 'surface.rail', 4.5], ['text.on-selected', 'surface.selected', 4.5], ['text.primary', 'surface.selected', 4.5],
   ['text.on-menu', 'surface.menu', 4.5], ['text.on-banner', 'surface.banner', 4.5], ['text.on-tag', 'surface.tag', 4.5],
+  ['text.on-tag-stage', 'surface.tag-stage', 4.5],
   ['action.on-primary', 'action.primary', 4.5], ['action.on-accent', 'action.accent', 4.5], ['action.on-neutral', 'action.neutral', 4.5],
   ...['success', 'warning', 'danger', 'info', 'neutral'].map((name): [string, string, number] => [`status.${name}`, `status.${name}-surface`, 4.5]),
 ]
 /** Écarts connus, choisis dans Figma : signalés sans bloquer. Retirer la ligne une fois la couleur corrigée. */
 const ACCEPTED = new Set([
-  'rose text.placeholder', 'orange text.placeholder',
-  'orange text.on-selected', 'orange text.on-menu', 'orange text.on-tag', 'orange action.on-primary', 'orange action.on-accent',
+  'rose text.placeholder', 'orange text.placeholder', 'rose text.on-tag-stage', 'orange text.on-tag-stage',
+  'orange text.on-selected', 'orange text.on-tag', 'orange action.on-primary', 'orange action.on-accent',
 ])
 const luminance = (hex: string): number => [1, 3, 5].map(i => Number.parseInt(hex.slice(i, i + 2), 16) / 255)
   .map(c => c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)

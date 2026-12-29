@@ -8,7 +8,7 @@
     <template #nav>
       <SiteNav
         :current="path"
-        :back="entry && hasPhotos ? { label: page.title, to: path } : undefined"
+        :back="entry && hasPhotos ? { label: page.short_title || page.title, to: path } : undefined"
       />
     </template>
 
@@ -16,6 +16,7 @@
       :title="page.title"
       :note="page.note"
       :lead="page.lead"
+      :title-as="isEntryPage ? 'p' : 'h1'"
     />
     <DsIndexList
       :model-value="entrySlug"
@@ -45,13 +46,18 @@
           v-if="photos.length"
           :key="entry.slug"
           :items="photos"
-          :label="`Photos : ${entry.title}`"
+          :label="`Photos : ${entry.title}`"
         />
         <SiteEntryContent
           :entry="entry"
           :action="action"
           :below-media="photos.length > 0"
+          :title-as="isEntryPage ? 'h1' : 'h2'"
           show-title
+        />
+        <DsPager
+          v-if="neighbours"
+          v-bind="neighbours"
         />
       </template>
     </template>
@@ -59,7 +65,8 @@
 </template>
 
 <script lang="ts" setup>
-import type { KirbyPage } from '#shared/types/kirby-page'
+import type { KirbyEntry, KirbyPage } from '#shared/types/kirby-page'
+import type { DsLink } from '../../../layers/design-system/app/types/ds'
 
 /**
  * Page à index (blueprint pages/index.yml) : services, artistes, à propos.
@@ -75,6 +82,24 @@ const props = defineProps<{
 const path = computed(() => kirbyPagePath(props.page))
 const entry = computed(() => props.page.entries.find(item => item.slug === props.entrySlug))
 const hasPhotos = computed(() => props.page.entries.some(item => item.photos.length > 0))
+
+/**
+ * Une fiche avec photos est une page à part : son nom porte le h1. Une fiche dépliée en
+ * accordéon reste une partie de l'index : le h1 est le titre de la page, visible partout.
+ */
+const isEntryPage = computed(() => Boolean(entry.value) && hasPhotos.value)
+
+/** Fiches voisines, dans l'ordre de l'index et en boucle. */
+const neighbours = computed(() => {
+  const { entries } = props.page
+  const index = entries.findIndex(item => item.slug === props.entrySlug)
+  const previous = entries.at(index - 1)
+  const next = entries[(index + 1) % entries.length]
+  if (!hasPhotos.value || entries.length < 2 || index < 0 || !previous || !next) return undefined
+
+  const link = (item: KirbyEntry): DsLink => ({ label: item.title, to: `${path.value}/${item.slug}` })
+  return { previous: link(previous), next: link(next) }
+})
 
 /** La ligne ouverte mène à l'index : un second clic la referme. */
 const items = computed(() => props.page.entries.map(item => ({
@@ -96,10 +121,9 @@ const action = computed(() => props.page.cta_page && hasText(props.page.cta_labe
 const photos = computed(() => (entry.value?.photos ?? []).map(photo => ({
   src: photo.url,
   alt: photo.alt,
-  caption: [
-    [entry.value?.title, entry.value?.meta].filter(hasText).join(' — '),
-    hasText(photo.credit) ? `Photo © ${photo.credit}` : '',
-  ].filter(hasText).join(' · '),
+  focus: photo.focus || undefined,
+  caption: [entry.value?.title, entry.value?.meta].filter(hasText).join('\u00A0- '),
+  credit: hasText(photo.credit) ? `Photo\u00A0©\u00A0${photo.credit}` : undefined,
 })))
 </script>
 

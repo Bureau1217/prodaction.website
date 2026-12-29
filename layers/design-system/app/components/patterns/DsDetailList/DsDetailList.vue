@@ -64,9 +64,9 @@ a.v-ds-detail-list__value:hover { text-decoration: underline; text-underline-off
 .v-ds-detail-list__note { margin-block-start: var(--ds-space-stack-s); }
 
 .v-ds-detail-list--compact .v-ds-detail-list__row {
-  grid-template-columns: minmax(0, var(--ds-size-detail-label)) minmax(0, 2fr);
+  grid-template-columns: minmax(0, var(--ds-size-detail-label-narrow)) minmax(0, 2fr);
   gap: 0;
-  padding-block: calc(var(--ds-space-inset-l) - var(--ds-border-width-hairline));
+  padding-block: calc(var(--ds-space-inset-m) - var(--ds-border-width-hairline));
   border-block-start: var(--ds-border-width-hairline) solid var(--ds-color-border-on-panel);
 }
 
@@ -78,6 +78,13 @@ a.v-ds-detail-list__value:hover { text-decoration: underline; text-underline-off
 }
 
 .v-ds-detail-list--comfortable .v-ds-detail-list__label { padding-block-start: var(--ds-space-stack-xs); padding-inline-end: var(--ds-space-inset-xl); }
+
+@container ds-shell (min-width: #{$ds-breakpoint-shell}) {
+  .v-ds-detail-list--compact .v-ds-detail-list__row {
+    grid-template-columns: minmax(0, var(--ds-size-detail-label)) minmax(0, 2fr);
+    padding-block: calc(var(--ds-space-inset-l) - var(--ds-border-width-hairline));
+  }
+}
 
 @container ds-panel (max-width: #{$ds-breakpoint-row}) {
   .v-ds-detail-list--comfortable .v-ds-detail-list__row {

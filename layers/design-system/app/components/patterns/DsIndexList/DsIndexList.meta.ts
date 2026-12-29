@@ -8,7 +8,7 @@ export default {
   avoid: ['Paires libellé / valeur : utiliser DsDetailList.'],
   figma: ['1033:1717', '1033:1828', '885:275', '885:368'],
   examples: [
-    { title: 'Ligne active', props: { modelValue: 'oro', items: [{ id: 'aubes', title: 'Compagnie des Aubes', meta: 'Théâtre — Genève' }, { id: 'oro', title: 'Ensemble Oro', meta: 'Musique — Genève' }, { id: 'pli', title: 'Cie Le Pli', meta: 'Théâtre d’objet — Fribourg' }] } },
+    { title: 'Ligne active', props: { modelValue: 'oro', items: [{ id: 'aubes', title: 'Compagnie des Aubes', meta: 'Théâtre - Genève' }, { id: 'oro', title: 'Ensemble Oro', meta: 'Musique - Genève' }, { id: 'pli', title: 'Cie Le Pli', meta: 'Théâtre d’objet - Fribourg' }] } },
     { title: 'readonly', props: { readonly: true, items: [{ id: 'a', title: 'Avec lien', to: '#a' }, { id: 'b', title: 'Sans lien' }] } },
   ],
 } satisfies DsMeta

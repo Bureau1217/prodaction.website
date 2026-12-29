@@ -249,8 +249,8 @@ const status = ref('')
 const form = reactive({ name: 'Marie Dupont', organization: '', email: '', phone: '', type: '', message: '', file: null as File | null, consent: false })
 
 const contactPath = links[3]?.to
-const rail = { label: 'Bureau de gestion culturelle', link: intranet, social }
-const nav = computed(() => ({ links, current: route.path, action: { label: 'Espace artistes · Intranet', to: intranet.to }, social }))
+const rail = computed(() => ({ label: 'Bureau de gestion culturelle', link: intranet, social, menu: { links, current: route.path, action: { label: 'Espace artistes · Intranet', to: intranet.to } } }))
+const nav = computed(() => ({ links, current: route.path }))
 const serviceText = 'Tenue des comptes tout au long de l’année, bouclement et préparation de la révision. Des chiffres lisibles, à présenter au comité comme aux fondations.'
 </script>
 

@@ -9,6 +9,6 @@ export default {
   figma: ['1033:1912', '1033:2523'],
   examples: [
     { title: 'compact', props: { items: [{ label: 'Format', value: 'Mandat annuel' }, { label: 'Tarif', value: 'Forfait selon le volume' }] }, surface: 'panel' },
-    { title: 'comfortable', props: { density: 'comfortable', items: [{ label: 'Fundraising & diffusion', value: 'Sophie Fontaine', isName: true, note: 'sophie.fontaine@prod-action.ch', href: 'mailto:sophie.fontaine@prod-action.ch' }, { label: 'Horaires', value: ['Mardi – jeudi, 9h – 17h', 'Sur rendez-vous'] }] }, surface: 'panel' },
+    { title: 'comfortable', props: { density: 'comfortable', items: [{ label: 'Fundraising & diffusion', value: 'Sophie Fontaine', isName: true, note: 'sophie.fontaine@prod-action.ch', href: 'mailto:sophie.fontaine@prod-action.ch' }, { label: 'Horaires', value: ['Mardi - jeudi, 9h - 17h', 'Sur rendez-vous'] }] }, surface: 'panel' },
   ],
 } satisfies DsMeta

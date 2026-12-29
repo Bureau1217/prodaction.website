@@ -39,6 +39,7 @@
 
 <script lang="ts" setup>
 import type { NuxtError } from '#app'
+import { KIRBY_ERROR_SLUG } from '#shared/utils/kirby-slugs'
 import type { KirbyBlockTextContent } from '#shared/types/kirby-blocks'
 
 /**
@@ -67,8 +68,8 @@ const message = computed<KirbyBlockTextContent | undefined>(() => {
   return undefined
 })
 
-useSeoMeta({
-  title: () => isNotFound.value ? 'Page introuvable' : 'Un problème est survenu',
-  robots: 'noindex',
-})
+await usePageSeo(() => ({
+  title: isNotFound.value ? 'Page introuvable' : 'Un problème est survenu',
+  noindex: true,
+}))
 </script>

@@ -1,6 +1,7 @@
 <template>
   <DsPanelContent
     :title="showTitle ? entry.title : undefined"
+    :title-as="titleAs"
     :below-media="belowMedia"
     :hint="belowMedia && hasText(entry.text) ? 'Défiler pour lire la suite' : undefined"
   >
@@ -8,6 +9,12 @@
       v-if="hasText(entry.text)"
       :html="entry.text"
     />
+    <DsText
+      v-if="entry.details.length && hasText(entry.details_title)"
+      variant="meta"
+      tone="label"
+      as="h3"
+    >{{ entry.details_title }}</DsText>
     <DsDetailList
       v-if="entry.details.length"
       :items="entry.details"
@@ -29,6 +36,7 @@ import type { KirbyEntry } from '#shared/types/kirby-page'
 defineProps<{
   entry: KirbyEntry
   showTitle?: boolean
+  titleAs?: 'h1' | 'h2'
   belowMedia?: boolean
   action?: { label: string, to: string }
 }>()

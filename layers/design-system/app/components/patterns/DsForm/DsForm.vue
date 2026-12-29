@@ -34,7 +34,19 @@ const emit = defineEmits<{ submit: [event: Event] }>()
 </script>
 
 <style lang="scss" scoped>
-.v-ds-form { container: ds-form / inline-size; }
-.v-ds-form__submit { padding: var(--ds-space-inset-l) var(--ds-space-gutter-page); }
+@use '../../../assets/scss/breakpoints.generated' as *;
+
+/* Format étroit : si le parent donne une hauteur, le champ de plusieurs lignes prend la place libre. */
+.v-ds-form { container: ds-form / inline-size; flex: 1; display: flex; flex-direction: column; }
+
+/* Deux champs courts côte à côte en format étroit, l'un sous l'autre ensuite. */
+.v-ds-form :slotted(.v-ds-form__pair) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.v-ds-form__submit { padding: var(--ds-space-inset-m) var(--ds-space-gutter-screen) var(--ds-space-inset-xl); }
 .v-ds-form__status { padding-block-start: var(--ds-space-stack-s); color: var(--ds-color-text-brand); }
+.v-ds-form__status:empty { padding: 0; }
+
+@container ds-form (min-width: #{$ds-breakpoint-row}) {
+  .v-ds-form :slotted(.v-ds-form__pair) { grid-template-columns: minmax(0, 1fr); }
+  .v-ds-form__submit { padding: var(--ds-space-inset-l) var(--ds-space-gutter-page); }
+}
 </style>

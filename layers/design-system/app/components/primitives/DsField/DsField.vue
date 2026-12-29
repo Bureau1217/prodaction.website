@@ -44,8 +44,7 @@ defineProps<{
 .v-ds-field {
   position: relative;
   display: grid;
-  min-height: var(--ds-size-row);
-  padding-block: var(--ds-space-inset-m);
+  padding-block: var(--ds-space-inset-s);
   border-block-end: var(--ds-border-width-hairline) solid var(--ds-color-border-subtle);
   background: var(--ds-color-surface-page);
   color: var(--ds-color-text-primary);
@@ -67,6 +66,7 @@ defineProps<{
 @container ds-form (min-width: #{$ds-breakpoint-row}) {
   .v-ds-field {
     grid-template-columns: var(--ds-size-field-label) minmax(0, 1fr);
+    min-height: var(--ds-size-row);
     padding-block: 0;
   }
 

@@ -28,9 +28,7 @@
           :text="page.callout_text"
         >
           <DsButton
-            v-if="intranet"
             :to="intranet.to"
-            target="_blank"
             variant="outline"
             size="m"
             icon="arrow-right"

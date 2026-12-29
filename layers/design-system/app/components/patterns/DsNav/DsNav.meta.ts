@@ -3,7 +3,7 @@ import type { DsMeta } from '../../../design-system/meta.ts'
 export default {
   name: 'DsNav',
   tier: 'pattern',
-  summary: 'Navigation principale : pastilles en format large, bouton Menu en format étroit.',
+  summary: 'Navigation principale : pastilles en format large ; page en cours ou retour en format étroit, où le menu est dans DsRail.',
   use: ['Une fois par page, dans le slot nav d’un layout.'],
   avoid: ['Filtres ou onglets dans une page.'],
   figma: ['1033:1703', '885:275', '885:338'],

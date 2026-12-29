@@ -4,8 +4,8 @@ export default {
   name: 'DsMenu',
   tier: 'pattern',
   summary: 'Menu plein écran du format étroit.',
-  use: ['Rendu par DsNav ; pas d’usage direct.'],
+  use: ['Rendu par DsRail ; pas d’usage direct.'],
   avoid: ['Toute autre fenêtre modale.'],
-  figma: ['885:207'],
+  figma: ['1092:527'],
   examples: [],
 } satisfies DsMeta

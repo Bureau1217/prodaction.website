@@ -5,11 +5,12 @@
     "surface": {
       "page": { "$value": "{color.white}", "$description": "Fond des pages et des champs", "$extensions": { "figma": "bg/page" } },
       "panel": { "$value": "{color.petrol}", "$description": "Panneau de détail", "$extensions": { "figma": "bg/panel" } },
-      "rail": { "$value": "{color.petrol}", "$description": "Bande verticale (large) ou horizontale (étroit)" },
+      "rail": { "$value": "{color.petrol}", "$description": "Bande verticale (large), barre du menu (étroit)" },
       "selected": { "$value": "{color.rose}", "$description": "Ligne active, option survolée, champ ouvert", "$extensions": { "figma": "accent" } },
-      "menu": { "$value": "{color.rose}", "$description": "Menu plein écran (étroit)" },
+      "menu": { "$value": "{color.petrol}", "$description": "Menu plein écran (étroit)" },
       "banner": { "$value": "{color.petrol}", "$description": "Bandeau cookies, fond de chargement" },
       "tag": { "$value": "{color.rose}", "$description": "Étiquette du curseur", "$extensions": { "figma": "cursor-tag", "note": "La variable Figma vaut orange ; la page Export utilise rose. Export fait foi." } },
+      "tag-stage": { "$value": "{color.orange}", "$description": "Étiquette posée sur la photo d’accueil, format étroit", "$extensions": { "figma": "cursor-tag" } },
       "media": { "$value": "{color.ink}", "$description": "Fond sous une image pendant son chargement" }
     },
     "text": {
@@ -23,9 +24,10 @@
       "on-rail": { "$value": "{color.white}", "$description": "Texte sur surface.rail" },
       "on-rail-marker": { "$value": "{color.rose}", "$description": "Point « Intranet » sur surface.rail" },
       "on-selected": { "$value": "{color.petrol}", "$description": "Texte sur surface.selected", "$extensions": { "figma": "text/on-accent" } },
-      "on-menu": { "$value": "{color.petrol}", "$description": "Texte sur surface.menu" },
+      "on-menu": { "$value": "{color.white}", "$description": "Texte sur surface.menu" },
       "on-banner": { "$value": "{color.white}", "$description": "Texte sur surface.banner" },
       "on-tag": { "$value": "{color.petrol}", "$description": "Texte sur surface.tag" },
+      "on-tag-stage": { "$value": "{color.petrol}", "$description": "Texte sur surface.tag-stage" },
       "on-media": { "$value": "{color.white}", "$description": "Légende et logo sur une photo" }
     },
     "border": {
@@ -33,6 +35,7 @@
       "subtle": { "$value": "{color.grey-200}", "$description": "Filet entre deux lignes", "$extensions": { "figma": "border/subtle" } },
       "brand": { "$value": "{color.petrol}", "$description": "Contour d’un bouton secondaire" },
       "on-panel": { "$value": "{color.white}", "$description": "Filet sur surface.panel" },
+      "on-menu": { "$value": "{color.white}", "$description": "Filet sur surface.menu" },
       "focus": { "$value": "{color.orange}", "$description": "Anneau de focus clavier (cœur)" },
       "focus-gap": { "$value": "{color.ink}", "$description": "Anneau de focus clavier (contour, garantit le contraste sur tout fond)" }
     },

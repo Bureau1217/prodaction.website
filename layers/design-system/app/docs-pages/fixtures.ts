@@ -19,13 +19,13 @@ export const social: DsSocialLink[] = [
 ]
 
 export const services: DsIndexItem[] = [
-  { id: 'administration', title: 'Administration d’association', meta: 'Dès CHF 80.– / h' },
+  { id: 'administration', title: 'Administration d’association', meta: 'Dès CHF 80.- / h' },
   { id: 'comptabilite', title: 'Comptabilité & bouclement', meta: 'Forfait annuel' },
   { id: 'budgets', title: 'Budgets & plans de financement', meta: 'Par projet' },
   { id: 'controlling', title: 'Controlling & RH', meta: 'Mensuel' },
   { id: 'fonds', title: 'Recherche de fonds', meta: 'Par dossier' },
   { id: 'diffusion', title: 'Diffusion', meta: 'Par saison' },
-  { id: 'conseil', title: 'Accompagnement & conseil', meta: 'Dès CHF 90.– / h' },
+  { id: 'conseil', title: 'Accompagnement & conseil', meta: 'Dès CHF 90.- / h' },
 ]
 export const serviceDetail: DsDetailItem[] = [
   { label: 'Format', value: 'Mandat annuel' },
@@ -35,17 +35,17 @@ export const serviceDetail: DsDetailItem[] = [
 ]
 
 export const artists: DsIndexItem[] = [
-  { id: 'aubes', title: 'Compagnie des Aubes', meta: 'Théâtre — Genève' },
-  { id: 'vrille', title: 'Collectif Vrille', meta: 'Danse — Lausanne' },
-  { id: 'oro', title: 'Ensemble Oro', meta: 'Musique — Genève' },
-  { id: 'pli', title: 'Cie Le Pli', meta: 'Théâtre d’objet — Fribourg' },
-  { id: 'hors-champ', title: 'Festival Hors-Champ', meta: 'Festival — Genève' },
-  { id: 'rossel', title: 'Nadia Rossel', meta: 'Performance — Genève' },
-  { id: 'balustres', title: 'Les Balustres', meta: 'Cirque — Neuchâtel' },
-  { id: 'ouie', title: 'Compagnie Ouïe', meta: 'Théâtre musical — Vaud' },
+  { id: 'aubes', title: 'Compagnie des Aubes', meta: 'Théâtre - Genève' },
+  { id: 'vrille', title: 'Collectif Vrille', meta: 'Danse - Lausanne' },
+  { id: 'oro', title: 'Ensemble Oro', meta: 'Musique - Genève' },
+  { id: 'pli', title: 'Cie Le Pli', meta: 'Théâtre d’objet - Fribourg' },
+  { id: 'hors-champ', title: 'Festival Hors-Champ', meta: 'Festival - Genève' },
+  { id: 'rossel', title: 'Nadia Rossel', meta: 'Performance - Genève' },
+  { id: 'balustres', title: 'Les Balustres', meta: 'Cirque - Neuchâtel' },
+  { id: 'ouie', title: 'Compagnie Ouïe', meta: 'Théâtre musical - Vaud' },
 ]
 export const artistPhotos: DsMediaItem[] = Array.from({ length: 6 }, () => ({
-  src: stage, alt: 'Deux interprètes sur un plateau sombre', caption: 'Ensemble Oro — Musique — Genève · Photo © [crédit]',
+  src: stage, alt: 'Deux interprètes sur un plateau sombre', caption: 'Ensemble Oro - Musique - Genève', credit: 'Photo © [crédit]',
 }))
 
 export const about: DsIndexItem[] = [
@@ -55,13 +55,13 @@ export const about: DsIndexItem[] = [
   { id: 'association', title: 'L’association', meta: 'Comité & statuts' },
   { id: 'valeurs', title: 'Nos valeurs', meta: 'Transparence' },
 ]
-export const portraitPhoto: DsMediaItem[] = [{ src: portrait, alt: 'Sophie Fontaine, assise sur un canapé', caption: 'Sophie Fontaine — Fundraising & diffusion' }]
+export const portraitPhoto: DsMediaItem[] = [{ src: portrait, alt: 'Sophie Fontaine, assise sur un canapé', caption: 'Sophie Fontaine - Fundraising & diffusion' }]
 
 export const contacts: DsDetailItem[] = [
   { label: 'Administration, finances & RH', value: 'Lino Eden', isName: true, note: 'lino.eden@prod-action.ch', href: 'mailto:lino.eden@prod-action.ch' },
   { label: 'Fundraising & diffusion', value: 'Sophie Fontaine', isName: true, note: 'sophie.fontaine@prod-action.ch', href: 'mailto:sophie.fontaine@prod-action.ch' },
   { label: 'Adresse', value: ['[Rue et numéro]', '1205 Genève'] },
-  { label: 'Horaires', value: ['Mardi – jeudi, 9h – 17h', 'Sur rendez-vous'] },
+  { label: 'Horaires', value: ['Mardi - jeudi, 9h - 17h', 'Sur rendez-vous'] },
   { label: 'Instagram', value: '@prodaction.ch' },
 ]
 export const requestTypes: DsOption[] = [

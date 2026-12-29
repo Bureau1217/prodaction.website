@@ -1,5 +1,6 @@
 <template>
   <DsField
+    :class="{ 'v-ds-text-field__grow': multiline }"
     :label="label"
     :control-id="id"
     :error-id="`${id}-error`"
@@ -11,6 +12,7 @@
       :id="id"
       v-model="model"
       class="v-ds-text-field v-ds-text-field--multiline g-ds-body"
+      rows="1"
       :name="name"
       :placeholder="placeholder"
       :required="required"
@@ -54,6 +56,8 @@ const id = useId()
 </script>
 
 <style lang="scss" scoped>
+@use '../../../assets/scss/breakpoints.generated' as *;
+
 .v-ds-text-field {
   display: block;
   width: 100%;
@@ -74,5 +78,11 @@ const id = useId()
   &:focus::placeholder { color: var(--ds-color-text-muted); }
 }
 
-.v-ds-text-field--multiline { min-height: calc(var(--ds-size-textarea) - var(--ds-space-inset-xl)); resize: vertical; }
+.v-ds-text-field__grow { flex: 1; grid-template-rows: auto minmax(0, 1fr); }
+.v-ds-text-field--multiline { height: 100%; min-height: var(--ds-size-control-m); resize: none; }
+
+@container ds-form (min-width: #{$ds-breakpoint-row}) {
+  .v-ds-text-field__grow { flex: none; }
+  .v-ds-text-field--multiline { height: auto; min-height: calc(var(--ds-size-textarea) - var(--ds-space-inset-xl)); resize: vertical; }
+}
 </style>

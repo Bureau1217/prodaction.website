@@ -74,6 +74,11 @@ defineSlots<{
 .v-ds-split-layout__grid { display: flex; flex-direction: column; min-height: 100dvh; }
 .v-ds-split-layout__logo { display: none; }
 
+/* La barre du menu reste accessible pendant le défilement. Menu ouvert, c'est la sienne qui porte
+   le nom de transition : elle remonte en haut de la page suivante. */
+.v-ds-split-layout__rail { position: sticky; z-index: var(--ds-layer-banner); inset-block-start: 0; }
+.v-ds-split-layout__rail:not(:has(dialog[open])) { view-transition-name: ds-rail; }
+
 .v-ds-split-layout__panel {
   container: ds-panel / inline-size;
   flex: 1;
@@ -84,10 +89,33 @@ defineSlots<{
 .v-ds-split-layout--narrow-index .v-ds-split-layout__panel,
 .v-ds-split-layout--narrow-panel .v-ds-split-layout__index { display: none; }
 
-/* Fiche en format étroit : la navigation flotte sur la photo, la légende passe dessous. */
+/* Fiche en format étroit : le retour reste à la place de la pastille de l'index, à droite.
+   Sans photo, le titre commence dessous, comme sur l'index. Avec photo, il flotte dessus et la légende s'arrête avant lui. */
 .v-ds-split-layout--narrow-panel {
-  .v-ds-split-layout__nav { position: relative; z-index: var(--ds-layer-raised); height: 0; }
-  .v-ds-split-layout__panel :deep(.v-ds-media-viewer__caption) { padding-block-start: var(--ds-space-stack-2xl); }
+  .v-ds-split-layout__nav { background: var(--ds-color-surface-panel); }
+  .v-ds-split-layout__panel { display: flex; flex-direction: column; }
+  .v-ds-split-layout__panel :slotted(.v-ds-pager) { margin-block-start: auto; }
+
+  &:has(.v-ds-media-viewer) .v-ds-split-layout__nav { position: relative; z-index: var(--ds-layer-raised); height: 0; }
+}
+
+/* La photo laisse la place au texte et aux liens de bas de fiche : elle rétrécit, jusqu'à sa hauteur
+   minimale, pour que tout tienne dans l'écran. Au-delà, la page défile. */
+@container ds-shell not (min-width: #{$ds-breakpoint-shell}) {
+  .v-ds-split-layout--narrow-panel .v-ds-split-layout__grid { min-height: 100svh; }
+
+  .v-ds-split-layout--narrow-panel .v-ds-split-layout__panel :slotted(.v-ds-media-viewer) {
+    flex: 1 0 calc(100cqi / (var(--ds-ratio-panel-media-short)));
+    max-height: calc(100cqi / (var(--ds-ratio-panel-media-narrow)));
+    aspect-ratio: auto;
+  }
+}
+
+/* Index et panneau empilés : l'index remplit le premier écran, sous la barre et la pastille. */
+.v-ds-split-layout--narrow-stack .v-ds-split-layout__index {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100svh - var(--ds-size-rail-bar) - var(--ds-space-gutter-screen) - var(--ds-size-control-s) - var(--ds-space-inset-xs));
 }
 
 .v-ds-split-layout__banner {
@@ -107,12 +135,12 @@ defineSlots<{
 
   .v-ds-split-layout--open .v-ds-split-layout__grid { grid-template-columns: minmax(0, 1fr) var(--ds-size-rail) minmax(0, 1fr); }
 
-  .v-ds-split-layout .v-ds-split-layout__nav { grid-area: nav; height: auto; }
-  .v-ds-split-layout .v-ds-split-layout__panel :deep(.v-ds-media-viewer__caption) { padding-block-start: var(--ds-space-gutter-media); }
-  .v-ds-split-layout__rail { grid-area: rail; view-transition-name: ds-rail; }
+  .v-ds-split-layout.v-ds-split-layout .v-ds-split-layout__nav { grid-area: nav; height: auto; background: none; }
+  .v-ds-split-layout__rail { grid-area: rail; position: static; }
 
   .v-ds-split-layout .v-ds-split-layout__index {
     grid-area: index;
+    min-height: 0;
     display: flex;
     flex-direction: column;
     overflow-y: auto;

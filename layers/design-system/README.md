@@ -33,4 +33,4 @@ registry.json           contrats lisibles par une machine
 
 ## Police
 
-Euclid Flex Ecal est sous licence et n'est pas dans le dépôt. Elle s'affiche si elle est installée sur le poste ; sinon les titres de page passent en Work Sans. Voir `app/assets/scss/_fonts.scss`.
+Euclid Flex Ecal (titres de page) est sous licence Swiss Typefaces. Fichier : `app/assets/fonts/`, déclaration : `app/assets/scss/_fonts.scss`.
