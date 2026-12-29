@@ -24,8 +24,9 @@ export function useContactForm(endpoint = '/api/contact') {
     status.value = ''
 
     const body = new FormData(form)
-    errors.value = parseContactForm(body).errors
-    if (Object.keys(errors.value).length) return
+    const { errors: found } = parseContactForm(body)
+    errors.value = found ?? {}
+    if (found) return
 
     pending.value = true
     try {

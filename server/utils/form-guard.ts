@@ -50,6 +50,6 @@ export async function formTokenProblem(token: unknown): Promise<string | null> {
 }
 
 /** Un nom ou un téléphone ne contient jamais de lien chez un vrai visiteur. */
-export function containsLink(...values: string[]): boolean {
-  return values.some(value => /https?:\/\/|www\.|<a\s|\[url/i.test(value))
+export function containsLink(...values: unknown[]): boolean {
+  return values.some(value => typeof value === 'string' && /https?:\/\/|www\.|<a\s|\[url/i.test(value))
 }

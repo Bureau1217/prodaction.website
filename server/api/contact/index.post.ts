@@ -18,10 +18,8 @@ export default defineHandler(async (event): Promise<{ ok: true }> => {
     throw new HTTPError({ status: 400, message: 'Formulaire illisible.' })
   })
 
-  const { data, errors } = parseContactForm(form)
-
   // Robot certain : on répond comme si tout allait bien, sans rien envoyer.
-  if (form.get(CONTACT_TRAP_FIELD) || containsLink(data.name, data.phone)) {
+  if (form.get(CONTACT_TRAP_FIELD) || containsLink(form.get('name'), form.get('phone'))) {
     console.warn('[contact] spam filtré')
     return { ok: true }
   }
@@ -33,7 +31,8 @@ export default defineHandler(async (event): Promise<{ ok: true }> => {
     throw new HTTPError({ status: 403, message: 'Jeton refusé.' })
   }
 
-  if (Object.keys(errors).length) throw new HTTPError({ status: 422, message: 'Demande incomplète.' })
+  const { data } = parseContactForm(form)
+  if (!data) throw new HTTPError({ status: 422, message: 'Demande incomplète.' })
   if (data.file && await data.file.slice(0, 5).text() !== '%PDF-') {
     throw new HTTPError({ status: 422, message: 'Le fichier n’est pas un PDF.' })
   }
