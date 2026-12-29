@@ -109,6 +109,12 @@ const SITE_SELECT: KqlSelect = {
 /** Menu et réglages communs. */
 export const kirbySiteQuery: KqlQueryRequest = { query: 'site', select: SITE_SELECT }
 
+/** Adresse qui reçoit les demandes de contact, sinon l'e-mail général. Jamais envoyée au navigateur. */
+export const kirbyContactRecipientQuery: KqlQueryRequest = {
+  query: 'site',
+  select: { email: true, form_email: { query: 'site.find("contact").form_email.value' } },
+}
+
 /** Page et ses blocks. `id` doit avoir été vérifié par `isKirbyPageId` : il entre dans la requête. */
 export function kirbyPageQuery(id: string): KqlQueryRequest {
   return { query: `page("${id}")`, select: PAGE_SELECT }

@@ -14,12 +14,14 @@
         label="Nom, prénom"
         name="name"
         autocomplete="name"
+        :error="errors.name"
       />
       <DsTextField
         label="Structure"
         name="organization"
         autocomplete="organization"
         placeholder="Compagnie, collectif, association…"
+        :error="errors.organization"
       />
       <div class="v-ds-form__pair">
         <DsTextField
@@ -28,6 +30,7 @@
           type="email"
           autocomplete="email"
           placeholder="nom@exemple.ch"
+          :error="errors.email"
           required
         />
         <DsTextField
@@ -36,6 +39,7 @@
           type="tel"
           autocomplete="tel"
           placeholder="Optionnel"
+          :error="errors.phone"
         />
       </div>
       <DsSelect
@@ -44,13 +48,14 @@
         name="type"
         placeholder="Choisir un type de demande"
         required
-        :options="REQUEST_TYPES"
+        :options="CONTACT_REQUEST_TYPES"
         :error="errors.type"
       />
       <DsTextField
         label="Message"
         name="message"
         placeholder="Quelques mots sur votre projet : calendrier, budget estimé, besoins…"
+        :error="errors.message"
         multiline
       />
       <DsFileField
@@ -65,27 +70,28 @@
         name="consent"
         required
       >J’accepte que mes données soient utilisées pour répondre à ma demande</DsCheckbox>
+      <!-- Piège à robots : invisible, un visiteur ne le remplit jamais. -->
+      <div hidden>
+        <input
+          :name="CONTACT_TRAP_FIELD"
+          type="text"
+          tabindex="-1"
+          autocomplete="off"
+          aria-hidden="true"
+        >
+      </div>
     </DsForm>
   </BlocksBase>
 </template>
 
 <script lang="ts" setup>
 import type { KirbyBlockFormContent } from '#shared/types/kirby-blocks'
+import { CONTACT_REQUEST_TYPES, CONTACT_TRAP_FIELD } from '#shared/utils/contact-form'
 
 /** Champs repris de la maquette Contact : le blueprint form.yml ne contient qu'un titre. */
 defineProps<{
   content: KirbyBlockFormContent
 }>()
-
-const REQUEST_TYPES = [
-  { value: 'devis', label: 'Demande de devis' },
-  { value: 'administration', label: 'Administration & comptabilité' },
-  { value: 'budget', label: 'Budget & recherche de fonds' },
-  { value: 'diffusion', label: 'Diffusion & tournées' },
-  { value: 'conseil', label: 'Accompagnement & conseil' },
-  { value: 'intranet', label: 'Accès à l’intranet / notes de frais' },
-  { value: 'autre', label: 'Autre demande' },
-]
 
 const { type, file, pending, status, errors, submit } = useContactForm()
 </script>
